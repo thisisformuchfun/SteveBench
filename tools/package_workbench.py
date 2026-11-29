@@ -25,8 +25,8 @@ def main():
                         "-o", str(draft), args.revision], cwd=ROOT, check=True)
         with ZipFile(draft, "a", compression=ZIP_DEFLATED, compresslevel=6) as archive:
             archive.write(args.exe, "SteveBench/share/SteveBenchmark.exe")
-            for path in ("Open SteveBench.cmd", "examples/career-finetunes/agent/run.py",
-                         "examples/career-finetunes/profiles.json", "examples/career-finetunes/work-orders.json"):
+            for path in ("Open SteveBench.cmd", "benchmark/run.py", "benchmark/judge.py", "benchmark/suite.json",
+                         "examples/career-finetunes/agent/harnesses.py", "examples/career-finetunes/profiles.json"):
                 archive.getinfo("SteveBench/" + path)
         with ZipFile(draft) as archive:
             if bad := archive.testzip():

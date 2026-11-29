@@ -57,7 +57,7 @@ class AgentChecks(unittest.TestCase):
             threading.Thread(target=provider.serve_forever,daemon=True).start()
             try:
                 out=Path(tmp)/"run"
-                completed=subprocess.run([str(ROOT/"share/SteveBenchmark.exe"),"--agent-run","--endpoint",
+                completed=subprocess.run([str(ROOT/"share/SteveBenchmark.exe"),"--legacy-agent-run","--endpoint",
                                 f"http://127.0.0.1:{provider.server_port}/v1","--server-model","fixture",
                                 "--harness","pi","--stages","1","--out",str(out)],check=True,timeout=120,capture_output=True)
                 self.assertIn(b"Run folder:",completed.stdout)

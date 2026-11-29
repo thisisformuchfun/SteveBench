@@ -15,12 +15,17 @@ mount -t tmpfs -o size=128m,mode=0755 tmpfs "$root"
 mkdir -p "$root"/{usr,dev,proc,tmp,work,etc}
 chmod 1777 "$root/tmp"
 for entry in bin sbin lib lib64; do ln -s "usr/$entry" "$root/$entry"; done
-for source in /usr/bin /usr/sbin /usr/lib64 /usr/lib/*-linux-gnu /usr/lib/python3* /usr/lib/gcc /usr/lib/git-core /usr/include /usr/share; do
+for source in /usr/bin /usr/sbin /usr/lib64 /usr/lib/*-linux-gnu /usr/lib/python3* /usr/lib/gcc /usr/libexec/gcc /usr/lib/git-core /usr/include /usr/share; do
     [[ -d $source ]] || continue
     mkdir -p "$root$source"
     mount --bind "$source" "$root$source"
     mount -o remount,bind,ro,nosuid,nodev "$root$source"
 done
+# Debian's cc launcher points through /etc/alternatives. Expose only the compiler target.
+if [[ -x /usr/bin/cc ]]; then
+    mkdir -p "$root/etc/alternatives"
+    ln -s "$(readlink -f /usr/bin/cc)" "$root/etc/alternatives/cc"
+fi
 for device in null zero urandom; do
     touch "$root/dev/$device"
     mount --bind "/dev/$device" "$root/dev/$device"

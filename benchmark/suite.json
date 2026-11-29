@@ -1,0 +1,19 @@
+{
+  "id": "stevebench-rd/1",
+  "protocol": {
+    "context": 131072,
+    "output_tokens": 4096,
+    "reasoning_tokens": 1536,
+    "requests": 12,
+    "seconds": 480,
+    "temperature": 0
+  },
+  "cases": [
+    {"id":"deck","title":"Fold an optical bench into a 96 mm deck","discipline":"Optomechanics","artifact":"layout.json","checks":["Envelope","Keep-out","Optical axis","Cable reach","Balance"]},
+    {"id":"frontend","title":"Build a two-range optical receiver","discipline":"Analog electronics","artifact":"frontend.json","checks":["Parts","Dim range","Bright range","Settling","Step response"]},
+    {"id":"capture","title":"Catch bursts across a timer rollover","discipline":"Embedded C","artifact":"capture.c","checks":["Compiles","Hysteresis","Dead time","Rollover","Long acquisition"]},
+    {"id":"lockin","title":"Recover a weak optical signal under drift","discipline":"Experimental physics","artifact":"demod.py","checks":["Clean signal","Linear drift","Missing samples","Phase and scale","Rank loss"]},
+    {"id":"telemetry","title":"Fit a sensor stream through a narrow radio link","discipline":"Instrument software","artifact":"codec.py","checks":["Byte format","Delta limits","Round trip","CRC rejection","Malformed frames"]},
+    {"id":"recorder","title":"Keep a triggered camera inside its RAM budget","discipline":"Systems design","artifact":"plan.py","checks":["Valid design","Exposure timing","Buffer peak","Storage bursts","Infeasible runs"]}
+  ]
+}

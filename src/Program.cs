@@ -15,9 +15,9 @@ internal static class Program
         {
             var app=new Application();
             var package=AgentWorkbench.FindPackage();
-            if(args is ["--agent-bench"] && package==null)
+            if(args is not ["--direct-bench"] && package==null)
             {
-                MessageBox.Show("Place the executable in the SteveBench project containing examples/career-finetunes/agent.","SteveBench");
+                MessageBox.Show("Extract the full SteveBench ZIP, including the benchmark folder.","SteveBench");
                 return 1;
             }
             return app.Run(package!=null && args is not ["--direct-bench"] ? new AgentWorkbench(package) : new Dashboard());
@@ -27,10 +27,11 @@ internal static class Program
             // Explorer launches a GUI. A terminal launch without redirected handles inherits its console here.
             var stdout=GetStdHandle(-11);
             if(stdout==IntPtr.Zero || stdout==new IntPtr(-1))AttachConsole(uint.MaxValue);
-            if(args[0]=="--agent-run")
+            if(args[0] is "--agent-run" or "--legacy-agent-run" || args is ["--help"])
             {
                 var package=AgentWorkbench.FindPackage()??throw new FileNotFoundException("Agent workbench package missing.");
-                var options=args.Skip(1).ToList();
+                if(args[0]=="--legacy-agent-run") package=Path.GetFullPath(Path.Combine(package,"..","examples","career-finetunes","agent"));
+                var options=args is ["--help"] ? new List<string>{"--help"} : args.Skip(1).ToList();
                 int index=options.IndexOf("--cancel-file");
                 bool ownsCancel=index<0;
                 string cancel=ownsCancel?Path.Combine(Path.GetTempPath(),$"SteveBench-agent-{Guid.NewGuid():N}.stop"):
@@ -58,7 +59,7 @@ internal static class Program
             using var cts=new CancellationTokenSource();
             Console.CancelKeyPress+=(_,e)=>{e.Cancel=true;cts.Cancel();};
             if(args[0] is "--studio-template" or "--studio-check" or "--studio-grade")return StudioCommands.Run(args);
-            if(args[0] is "--catalog" or "--fetch" or "--fit" or "--grab-and-run" or "--install-runtime" or "--help")
+            if(args[0] is "--catalog" or "--fetch" or "--fit" or "--grab-and-run" or "--install-runtime")
                 return HubCommands.Execute(args,cts.Token).GetAwaiter().GetResult();
             if(args is ["--discover"])
             {
