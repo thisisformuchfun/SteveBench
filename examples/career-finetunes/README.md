@@ -1,5 +1,7 @@
 # Career pilot for SteveBench 0.5
 
+Archived pilot. The current [R&D suite and scoring protocol](../../benchmark/README.md) uses six one-shot prototypes.
+
 Use this pack to decide which local model you would trust to review a pilot kit, its quote and its release evidence. The desktop app grades six jobs across 19 handoffs. One job follows a firmware build through six revisions, including a hardware substitution, a superseded image and an unsigned passing test.
 
 Double-click **Open Career Pilot.cmd**. In the agent workbench choose **Career Studio · six jobs and 19 handoffs**, select a ready model and press **Run with tools**. OpenCode and Pi each get a fresh workspace per job and keep their session and saved artifacts through its revisions. The default context is 131,072 tokens. Select the kit release to exercise code changes, Bash and executable acceptance tests on a 1,536-ticket project. The workbench starts the local Unsloth router and checks the selected weight hashes. [Agent workbench guide](agent/README.md)

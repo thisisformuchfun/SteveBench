@@ -1,6 +1,7 @@
 [
   {"id":"qwen38-27b","model":"Qwen3.8-27B","name":"Qwen3.8 27B","quant":"Q4_K_M","source":"https://ollama.com/library/qwen3.8:27b","weight":"f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d"},
-  {"id":"qwen3-vl-8b","model":"Qwen3-VL-8B-Thinking","name":"Qwen3-VL 8B Thinking","quant":"Q4_K_M","source":"https://ollama.com/library/qwen3-vl:8b","weight":"9c3e4853af40205c11b5d1000dfcf08e96454adfd872e48b934cd67d59ec3097"},
-  {"id":"mimo-9b","model":"MiMo-V2.6-Distill-Qwen-9B","name":"MiMo V2.6 Distill 9B","quant":"Q8_0","source":"https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B","weight":"2fad0aa11bb9e7aa491ff12f768954f9dd0a6e7d4ce4a897ca73ec420f3b90ae"},
-  {"id":"flash-next","model":"sb-flash-next-24g","name":"Qwen3.8 Flash Next 24GB","quant":"REAP25 IQ4_XS","source":"https://huggingface.co/anik-jha/Qwen3.8-Flash-Next-24GB-GGUF","weight":"7a6476f315c28338287eb588e9113ea6965454c6014f047fbb2cc5faba473547"}
+  {"id":"qwen3-vl-8b","model":"Qwen3-VL-8B-Thinking","name":"Qwen3-VL 8B Thinking","quant":"Q4_K_M","source":"https://ollama.com/library/qwen3-vl:8b-thinking","weight":"9c3e4853af40205c11b5d1000dfcf08e96454adfd872e48b934cd67d59ec3097"},
+  {"id":"mimo-9b","model":"MiMo-V2.6-Distill-Qwen-9B","name":"MiMo V2.6 Distill Qwen 9B","quant":"Q8_0","source":"https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B","weight":"2fad0aa11bb9e7aa491ff12f768954f9dd0a6e7d4ce4a897ca73ec420f3b90ae"},
+  {"id":"flash-next","model":"sb-flash-next-24g","name":"Qwen3.8 Flash Next 24GB","quant":"REAP25 IQ4_XS","source":"https://huggingface.co/anik-jha/Qwen3.8-Flash-Next-24GB-GGUF","weight":"7a6476f315c28338287eb588e9113ea6965454c6014f047fbb2cc5faba473547","profile":"qfn",
+   "components":{"ple":"ee0ee5f861fb2a86bfcb08a9d981fd21287eb397a5daad9ee6aa3dfe98420206","lora":"130c8a74f06e1ec79e7426ab2009b0c18cc8aac6b048cc03d7aec8f6e3610422"}}
 ]

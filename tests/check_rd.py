@@ -2,6 +2,7 @@
 import json
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,8 @@ sys.path.insert(0, str(ROOT/"benchmark"))
 import run
 import judge
 from check_agents import Provider
+sys.path.insert(0, str(ROOT/"tools"))
+import rd_results
 
 
 class ResearchDesignTests(unittest.TestCase):
@@ -49,6 +52,24 @@ class ResearchDesignTests(unittest.TestCase):
             self.assertIn(case["artifact"], brief)
             self.assertEqual(len(set(case["checks"])),5)
 
+    def test_interrupted_stream_keeps_measured_tokens(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            (folder/"server.log").write_text("\n".join([
+                "| task 0 | init sampler, took 1 ms, tokens: text = 1500, total = 1500",
+                "| task 0 | n_gen = 100, tg = 5.0 t/s",
+                "| task 0 | n_gen = 125, tg = 6.0 t/s",
+                "| task 0 |        eval time = 22000 ms / 132 tokens",
+                "| task 1 | init sampler, took 1 ms, tokens: text = 2000, total = 2000",
+                "| task 1 | n_gen = 200, tg = 10.0 t/s",
+            ]),encoding="utf-8")
+            cases=[{"id":"one","requests":1,"peak_input":1500},{"id":"two","requests":1,"peak_input":0}]
+            timing=rd_results.decode_timing(folder,cases)
+            self.assertEqual(timing["median_tokens_per_second"],8.0)
+            self.assertEqual(timing["case_tokens"],{"one":{"peak_input":1500,"generated_at_least":132},
+                                                "two":{"peak_input":2000,"generated_at_least":200}})
+            self.assertNotIn("case_tokens",rd_results.decode_timing(folder,cases[:1]))
+
     def test_packaged_harness_issues_every_brief(self):
         # This provider writes fixture.txt, which is a valid tool call and a failed
         # design for all six specifications. Its evidence stays in this temporary run.
@@ -70,6 +91,29 @@ class ResearchDesignTests(unittest.TestCase):
                     self.assertEqual((out/c["id"]/"workspace/fixture.txt").read_text(),"witnessed")
             finally:
                 provider.shutdown()
+
+    def test_published_receipts_reject_partial_and_tampered_runs(self):
+        folders=sorted((ROOT/"benchmark/results").glob("*-pi"))
+        if not folders:
+            self.skipTest("The local checkout has no published runs yet.")
+        for folder in folders:
+            model=next(m for m in rd_results.MODELS if folder.name==m["id"]+"-pi")
+            original=rd_results.verified(folder,model)
+            with tempfile.TemporaryDirectory() as tmp:
+                copy=Path(tmp)/"run"
+                shutil.copytree(folder,copy)
+                partial=dict(original,cases=original["cases"][:-1])
+                run.save(copy/"receipt.json",partial)
+                with self.assertRaises(ValueError): rd_results.verified(copy,model)
+                changed=dict(original,inference=dict(original["inference"],components={"lora":"unregistered"}))
+                run.save(copy/"receipt.json",changed)
+                with self.assertRaises(ValueError): rd_results.verified(copy,model)
+                run.save(copy/"receipt.json",original)
+                spec=run.CASES[0]
+                path=copy/spec["id"]/"submission"/spec["artifact"]
+                path.parent.mkdir(exist_ok=True,parents=True)
+                path.write_text('{"changed":true}',encoding="utf-8")
+                with self.assertRaises(ValueError): rd_results.verified(copy,model)
 
 
 if __name__=="__main__":

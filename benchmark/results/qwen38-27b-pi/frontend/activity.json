@@ -1,0 +1,17 @@
+{
+  "case": "frontend",
+  "tools": [
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.281
+    }
+  ],
+  "completed_harness_replies": [
+    {
+      "stop": "toolUse",
+      "input_tokens": 1567,
+      "output_tokens": 1976
+    }
+  ]
+}

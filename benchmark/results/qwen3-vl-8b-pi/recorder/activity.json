@@ -1,0 +1,11 @@
+{
+  "case": "recorder",
+  "tools": [],
+  "completed_harness_replies": [
+    {
+      "stop": "length",
+      "input_tokens": 788,
+      "output_tokens": 4096
+    }
+  ]
+}

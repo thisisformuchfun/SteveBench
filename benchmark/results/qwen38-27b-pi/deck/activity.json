@@ -1,0 +1,17 @@
+{
+  "case": "deck",
+  "tools": [
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 0.641
+    }
+  ],
+  "completed_harness_replies": [
+    {
+      "stop": "toolUse",
+      "input_tokens": 1478,
+      "output_tokens": 1575
+    }
+  ]
+}

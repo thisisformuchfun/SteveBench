@@ -1,0 +1,133 @@
+{
+  "case": "lockin",
+  "tools": [
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 0.141
+    },
+    {
+      "tool": "read",
+      "ok": true,
+      "seconds": 0.0,
+      "file": "README.md"
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.016
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.313
+    },
+    {
+      "tool": "bash",
+      "ok": false,
+      "seconds": 2.047
+    },
+    {
+      "tool": "bash",
+      "ok": false,
+      "seconds": 0.156
+    },
+    {
+      "tool": "bash",
+      "ok": false,
+      "seconds": 0.157
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.703
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.015
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.937
+    },
+    {
+      "tool": "bash",
+      "ok": false,
+      "seconds": 1.938
+    },
+    {
+      "tool": "bash",
+      "ok": false,
+      "seconds": 0.141
+    }
+  ],
+  "completed_harness_replies": [
+    {
+      "stop": "toolUse",
+      "input_tokens": 1194,
+      "output_tokens": 59
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 139,
+      "output_tokens": 23
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 326,
+      "output_tokens": 1910
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 828,
+      "output_tokens": 1829
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 96,
+      "output_tokens": 1853
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 72,
+      "output_tokens": 298
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 72,
+      "output_tokens": 357
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 72,
+      "output_tokens": 585
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 272,
+      "output_tokens": 1877
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 272,
+      "output_tokens": 1122
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 237,
+      "output_tokens": 1841
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 59,
+      "output_tokens": 295
+    },
+    {
+      "stop": "error",
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  ]
+}

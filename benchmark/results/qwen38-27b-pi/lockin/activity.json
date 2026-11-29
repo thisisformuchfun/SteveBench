@@ -1,0 +1,28 @@
+{
+  "case": "lockin",
+  "tools": [
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.344
+    },
+    {
+      "tool": "read",
+      "ok": true,
+      "seconds": 0.0,
+      "file": "README.md"
+    }
+  ],
+  "completed_harness_replies": [
+    {
+      "stop": "toolUse",
+      "input_tokens": 1380,
+      "output_tokens": 1575
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 24,
+      "output_tokens": 103
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-# Agent workbench
+# 0.5.1 agent workbench archive
+
+The [current leaderboard](../../../benchmark/README.md) uses the six-design R&D suite. The instructions here accompany the historical 0.5.1 ZIP. To replay these commands with a 0.6.0 executable, substitute `--legacy-agent-run` for `--agent-run`.
 
 Open the [Windows workbench](https://github.com/thisisformuchfun/SteveBench/releases/download/v0.5.1/SteveBench-0.5.1-win-x64.zip), select **OpenCode**, **Pi**, or both, and press **Run with tools**. The local Unsloth router loads one verified model at a time. The coding clients, Bash and results run on this machine. The installed project uses Ubuntu in WSL. No sign-in is required.
 

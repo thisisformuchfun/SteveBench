@@ -1,0 +1,190 @@
+{
+  "schema": "stevebench-rd-run/1",
+  "suite": "stevebench-rd/1",
+  "suite_sha256": "9e8232cc9d6a99e8c3283bd3830dc8ec448a45ea6388a77a85a295f20c0ce7f0",
+  "started": "2026-11-29T03:18:36+00:00",
+  "model": "sb-flash-next-24g",
+  "harness": "pi",
+  "protocol": {
+    "context": 131072,
+    "output_tokens": 4096,
+    "reasoning_tokens": 1536,
+    "requests": 12,
+    "seconds": 480,
+    "temperature": 0
+  },
+  "hardware": [
+    "NVIDIA GeForce RTX 4090, 24564"
+  ],
+  "inference": {
+    "backend": "Unsloth llama.cpp b12776",
+    "settings": [
+      "--ctx-size",
+      "131072",
+      "--parallel",
+      "1",
+      "--jinja",
+      "--flash-attn",
+      "on",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--fit-ctx",
+      "131072",
+      "--no-context-shift",
+      "--no-warmup",
+      "--temp",
+      "0",
+      "--reasoning-budget",
+      "1536",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "128",
+      "--threads",
+      "8",
+      "--no-webui",
+      "--no-agent",
+      "-lv",
+      "4"
+    ],
+    "weight_sha256": "7a6476f315c28338287eb588e9113ea6965454c6014f047fbb2cc5faba473547",
+    "weight_bytes": 20287337760,
+    "components": {
+      "ple": "ee0ee5f861fb2a86bfcb08a9d981fd21287eb397a5daad9ee6aa3dfe98420206",
+      "lora": "130c8a74f06e1ec79e7426ab2009b0c18cc8aac6b048cc03d7aec8f6e3610422"
+    },
+    "server_context": 131072,
+    "dedicated_gpu_bytes": 16226885632,
+    "gpu_layers": [
+      49,
+      49
+    ]
+  },
+  "runner_sha256": {
+    "run.py": "cc52aee252dcaf374ed5cb53482cb0e918c62fd23d0e90534560401dd44d935a",
+    "harnesses.py": "efc57e1fd3786aeb6df688054fb0ab6cc93e094728030500b10ea2dbbd87c2b6",
+    "inference.py": "14984ac8bde3e3470d49c719740c3a19a7aea79a7fa20fa8f3d7f90a1e685fc3",
+    "workspace.py": "e70245a1b620d5374a4c7c6051d01351d70f7e33aed4d3b8660a624c16099218",
+    "shell.sh": "7d3353f1e9ef077b573720fe42a500d864a9e486055f366f683c30655b589c3b",
+    "pi-extension.mjs": "c8b31c995d571b3a5ee5c3cfdfea67f584ea37965fb81894cdba9aa19eaeebab"
+  },
+  "status": "complete",
+  "cases": [
+    {
+      "id": "deck",
+      "prompt_sha256": "37b335a8992eaa54cb0382bc94959439a472890e1c3cb779cdaff6765387fd3a",
+      "seconds": 480.25,
+      "requests": 1,
+      "tools": 0,
+      "peak_input": 0,
+      "output_tokens": 0,
+      "stop": "time limit",
+      "status": "failed",
+      "checks": {
+        "Envelope": false,
+        "Keep-out": false,
+        "Optical axis": false,
+        "Cable reach": false,
+        "Balance": false
+      }
+    },
+    {
+      "id": "frontend",
+      "prompt_sha256": "93a6692c43ed72c2c5a14408b20705793eb990ddf9e1449e57dbf0b2b0a2d7ca",
+      "seconds": 480.27,
+      "requests": 1,
+      "tools": 0,
+      "peak_input": 0,
+      "output_tokens": 0,
+      "stop": "time limit",
+      "status": "failed",
+      "checks": {
+        "Parts": false,
+        "Dim range": false,
+        "Bright range": false,
+        "Settling": false,
+        "Step response": false
+      }
+    },
+    {
+      "id": "capture",
+      "prompt_sha256": "44021c189992cbf61cb2a0913f6db8ad82039f5ba5df4d3fbf23443850e79da1",
+      "seconds": 480.27,
+      "requests": 1,
+      "tools": 0,
+      "peak_input": 0,
+      "output_tokens": 0,
+      "stop": "time limit",
+      "status": "failed",
+      "checks": {
+        "Compiles": false,
+        "Hysteresis": false,
+        "Dead time": false,
+        "Rollover": false,
+        "Long acquisition": false
+      }
+    },
+    {
+      "id": "lockin",
+      "prompt_sha256": "c069c2346265fde9264f1ace0d9e55447a1816ebfc80879c17dd6895c43b8dc0",
+      "seconds": 480.28,
+      "requests": 1,
+      "tools": 0,
+      "peak_input": 0,
+      "output_tokens": 0,
+      "stop": "time limit",
+      "status": "failed",
+      "checks": {
+        "Clean signal": false,
+        "Linear drift": false,
+        "Missing samples": false,
+        "Phase and scale": false,
+        "Rank loss": false
+      }
+    },
+    {
+      "id": "telemetry",
+      "prompt_sha256": "128471d5037757c6b17e7d12aeebb79fb2b86f79d72cd660c7537e88159c872a",
+      "seconds": 480.23,
+      "requests": 1,
+      "tools": 0,
+      "peak_input": 0,
+      "output_tokens": 0,
+      "stop": "time limit",
+      "status": "failed",
+      "checks": {
+        "Byte format": false,
+        "Delta limits": false,
+        "Round trip": false,
+        "CRC rejection": false,
+        "Malformed frames": false
+      }
+    },
+    {
+      "id": "recorder",
+      "prompt_sha256": "35b156c3dba47202522f9e58cdce12ab2ce4d3dec603aec040bb16bdde9008d3",
+      "seconds": 480.23,
+      "requests": 1,
+      "tools": 0,
+      "peak_input": 0,
+      "output_tokens": 0,
+      "stop": "time limit",
+      "status": "failed",
+      "checks": {
+        "Valid design": false,
+        "Exposure timing": false,
+        "Buffer peak": false,
+        "Storage bursts": false,
+        "Infeasible runs": false
+      }
+    }
+  ],
+  "harness_version": "0.57.1",
+  "ended": "2026-11-29T04:06:52+00:00"
+}

@@ -173,4 +173,5 @@ public partial class AgentWorkbench : Window
         catch(Exception e) when(e is IOException or JsonException or InvalidOperationException) {StateText.Text=e.Message;}
     }
     void OpenFolder(object sender,RoutedEventArgs e) {if(displayed!=null&&Directory.Exists(displayed))Process.Start(new ProcessStartInfo(displayed){UseShellExecute=true});}
+    void OpenLeaderboard(object sender,RoutedEventArgs e) => Process.Start(new ProcessStartInfo("https://thisisformuchfun.github.io/SteveBench/#leaderboard"){UseShellExecute=true});
 }

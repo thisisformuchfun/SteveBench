@@ -1,0 +1,38 @@
+{
+  "case": "capture",
+  "tools": [
+    {
+      "tool": "write",
+      "ok": true,
+      "seconds": 0.0,
+      "file": "capture.c"
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.313
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 11.219
+    }
+  ],
+  "completed_harness_replies": [
+    {
+      "stop": "toolUse",
+      "input_tokens": 1377,
+      "output_tokens": 1411
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 19,
+      "output_tokens": 215
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 41,
+      "output_tokens": 554
+    }
+  ]
+}

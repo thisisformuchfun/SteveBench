@@ -1,0 +1,108 @@
+{
+  "case": "frontend",
+  "tools": [
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.937
+    },
+    {
+      "tool": "read",
+      "ok": true,
+      "seconds": 0.0,
+      "file": "README.md"
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.25
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.687
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.187
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.672
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.953
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.704
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.203
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.687
+    }
+  ],
+  "completed_harness_replies": [
+    {
+      "stop": "toolUse",
+      "input_tokens": 1381,
+      "output_tokens": 70
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 111,
+      "output_tokens": 23
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 538,
+      "output_tokens": 1786
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 266,
+      "output_tokens": 1730
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 128,
+      "output_tokens": 1710
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 121,
+      "output_tokens": 1710
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 121,
+      "output_tokens": 1710
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 121,
+      "output_tokens": 1710
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 121,
+      "output_tokens": 1710
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 121,
+      "output_tokens": 1710
+    }
+  ]
+}

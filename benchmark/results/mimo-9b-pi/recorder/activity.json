@@ -1,0 +1,105 @@
+{
+  "case": "recorder",
+  "tools": [
+    {
+      "tool": "read",
+      "ok": false,
+      "seconds": 0.0
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 0.14
+    },
+    {
+      "tool": "read",
+      "ok": true,
+      "seconds": 0.0,
+      "file": "README.md"
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.328
+    },
+    {
+      "tool": "write",
+      "ok": true,
+      "seconds": 0.0,
+      "file": "plan.py"
+    },
+    {
+      "tool": "write",
+      "ok": true,
+      "seconds": 0.0,
+      "file": "plan.py"
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.406
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.734
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.953
+    },
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 1.922
+    }
+  ],
+  "completed_harness_replies": [
+    {
+      "stop": "toolUse",
+      "input_tokens": 1213,
+      "output_tokens": 78
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 124,
+      "output_tokens": 29
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 338,
+      "output_tokens": 1610
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 110,
+      "output_tokens": 3216
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 11,
+      "output_tokens": 1337
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 11,
+      "output_tokens": 1615
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 69,
+      "output_tokens": 1615
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 14,
+      "output_tokens": 1993
+    },
+    {
+      "stop": "toolUse",
+      "input_tokens": 145,
+      "output_tokens": 1744
+    }
+  ]
+}

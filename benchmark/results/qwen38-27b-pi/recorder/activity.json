@@ -1,0 +1,17 @@
+{
+  "case": "recorder",
+  "tools": [
+    {
+      "tool": "bash",
+      "ok": true,
+      "seconds": 2.218
+    }
+  ],
+  "completed_harness_replies": [
+    {
+      "stop": "toolUse",
+      "input_tokens": 1399,
+      "output_tokens": 1575
+    }
+  ]
+}

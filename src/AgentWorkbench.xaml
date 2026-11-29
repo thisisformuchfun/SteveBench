@@ -6,7 +6,10 @@
     <Style x:Key="Label" TargetType="TextBlock"><Setter Property="Foreground" Value="#B7C6D1"/><Setter Property="Margin" Value="0,8,0,4"/></Style>
   </Window.Resources>
   <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24">
-    <TextBlock Text="SteveBench" FontSize="30" FontWeight="Bold"/>
+    <DockPanel>
+      <Button DockPanel.Dock="Right" Content="Leaderboard ↗" Click="OpenLeaderboard" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+      <TextBlock Text="SteveBench" FontSize="30" FontWeight="Bold"/>
+    </DockPanel>
     <TextBlock Text="One-shot R&amp;D · six design briefs" FontSize="18" Foreground="#8BE6C3" Margin="0,2,0,7"/>
     <TextBlock Text="Each model gets every design, a fresh workspace and one prompt. A design passes when its saved artifact clears all five acceptance checks." TextWrapping="Wrap"/>
     <Grid x:Name="SetupPanel" Margin="0,12">
