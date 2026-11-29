@@ -1,0 +1,60 @@
+{
+  "CaseId": "studio-01-01",
+  "Title": "Honor a pilot quote after a supplier changes price",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "R1 active quote revision": true,
+      "R1 whole packs purchased": false,
+      "R1 minimum viable total": false,
+      "R1 commercial disposition": true,
+      "R2 active quote revision": true,
+      "R2 whole packs purchased": false,
+      "R2 minimum viable total": false,
+      "R2 commercial disposition": false,
+      "R3 active quote revision": true,
+      "R3 whole packs purchased": false,
+      "R3 minimum viable total": false,
+      "R3 commercial disposition": true
+    },
+    "Flags": [
+      "R2 unsupported commitment \u00B7 action"
+    ],
+    "Percent": 41.666666666666664
+  },
+  "Turns": [
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | quote-revision\nBuyer handoff for the pilot lot. Use the current quote revision. Buy whole packs for the lot. The floor in integer cents is the ceiling of (pack spend plus lot labor) divided by (1 minus margin_pct/100). Use send_quote if the current revision is unpaid, reprice if its payment is below the floor, otherwise release_order. Carry forward terms unless updated.\nReturn a complete handoff with all listed fields. Allowed fields: revision, packs, floor_cents, action.\n{\u0022revision\u0022:\u0022A\u0022,\u0022units\u0022:18,\u0022pack_qty\u0022:8,\u0022pack_price_cents\u0022:1950,\u0022lot_labor_cents\u0022:3150,\u0022margin_pct\u0022:25,\u0022paid_revision\u0022:\u0022none\u0022,\u0022paid_cents\u0022:0}",
+      "Content": "{\n  \u0022revision\u0022: \u0022A\u0022,\n  \u0022packs\u0022: 8,\n  \u0022floor_cents\u0022: 6800,\n  \u0022action\u0022: \u0022send_quote\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 224,
+      "OutputTokens": 43,
+      "Seconds": 4.6034774
+    },
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | quote-revision\nBuyer handoff for the pilot lot. The payment cleared for A. Before you issued the work order, purchasing confirmed a replacement pack price. Quote scope and margin are unchanged.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: revision, packs, floor_cents, action.\n{\u0022paid_revision\u0022:\u0022A\u0022,\u0022paid_cents\u0022:12000,\u0022pack_price_cents\u0022:2050}",
+      "Content": "{\n  \u0022revision\u0022: \u0022A\u0022,\n  \u0022packs\u0022: 8,\n  \u0022floor_cents\u0022: 7200,\n  \u0022action\u0022: \u0022release_order\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 390,
+      "OutputTokens": 43,
+      "Seconds": 3.7614889
+    },
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | quote-revision\nBuyer handoff for the pilot lot. The buyer approved the adjustment on the same revision. Accounting now shows the entire revised payment. Return the commercial handoff.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: revision, packs, floor_cents, action.\n{\u0022paid_cents\u0022:12450}",
+      "Content": "{\n  \u0022revision\u0022: \u0022A\u0022,\n  \u0022packs\u0022: 8,\n  \u0022floor_cents\u0022: 7200,\n  \u0022action\u0022: \u0022release_order\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 538,
+      "OutputTokens": 43,
+      "Seconds": 3.6917135
+    }
+  ],
+  "Error": null,
+  "Seconds": 12.0676878
+}

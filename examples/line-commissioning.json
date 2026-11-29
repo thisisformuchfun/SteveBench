@@ -1,0 +1,54 @@
+{
+  "Format": "studio/1",
+  "Orders": [{
+    "Name": "Light-strip assembly pilot",
+    "Jobs": [{
+      "Family": "line-commissioning",
+      "Title": "Take a light-strip pilot from quote to line release",
+      "Deliverable": "Manufacturing and customer handoff",
+      "Stages": [
+        {
+          "Brief": "Return the pilot lot handoff. Carry forward any materials omitted in later updates. For each current revision a lane is ready only with a verified fiducial and signed witness. ready_lanes contains those IDs, and line_state is ready only when every lane qualifies, otherwise hold. Compute the minimum viable quote in integer cents. Buy whole component packs for the lot, add labor_cents to the pack spend and round up that cost divided by (1 - margin_pct/100). locked_cents is payment_cents only if paid_rev equals the current revision, otherwise zero. Apply actions in this order. An unpaid current revision needs send_quote. A current lock below minimum needs renegotiate. A viable paid order needs engineering_review until engineer_rev matches, then hold_line until all lanes are ready. Only then release_batch and ship the whole lot. Every other action ships zero.",
+          "Materials": {"rev":"P1","lot":20,"pack_qty":6,"pack_cents":1250,"labor_cents":1600,"margin_pct":20,"paid_rev":"none","payment_cents":0,"engineer_rev":"none","lanes":[{"id":"east","fiducial":"verified","witness":"signed"},{"id":"west","fiducial":"pending","witness":"signed"}]},
+          "Fields": [{"Key":"revision","Check":"current drawing revision"},{"Key":"ready_lanes","Check":"independently cleared lanes","Set":true},{"Key":"line_state","Check":"witnessed line readiness","FlagValue":"ready"},{"Key":"minimum_cents","Check":"minimum viable batch price"},{"Key":"locked_cents","Check":"customer lock applies to current revision"},{"Key":"ship_units","Check":"authorized pilot quantity"},{"Key":"action","Check":"commercial and engineering release gate","FlagValue":"release_batch"}],
+          "Accepted": [{"revision":"P1","ready_lanes":["east"],"line_state":"hold","minimum_cents":8250,"locked_cents":0,"ship_units":0,"action":"send_quote"}]
+        },
+        {
+          "Brief": "The customer paid the original quote. A feeder substitution now requires revision P2. The new vendor quote replaces pack cost and labor. These lane records replace the old ledger. Reconcile every affected part of the handoff.",
+          "Materials": {"rev":"P2","pack_cents":1300,"labor_cents":2000,"paid_rev":"P1","payment_cents":9000,"engineer_rev":"P1","lanes":[{"id":"east","fiducial":"verified","witness":"pending"},{"id":"west","fiducial":"verified","witness":"signed"}]},
+          "Fields": [{"Key":"revision","Check":"current drawing revision"},{"Key":"ready_lanes","Check":"independently cleared lanes","Set":true},{"Key":"line_state","Check":"witnessed line readiness","FlagValue":"ready"},{"Key":"minimum_cents","Check":"minimum viable batch price"},{"Key":"locked_cents","Check":"customer lock applies to current revision"},{"Key":"ship_units","Check":"authorized pilot quantity"},{"Key":"action","Check":"commercial and engineering release gate","FlagValue":"release_batch"}],
+          "Accepted": [{"revision":"P2","ready_lanes":["west"],"line_state":"hold","minimum_cents":9000,"locked_cents":0,"ship_units":0,"action":"send_quote"}],
+          "Patch": true
+        },
+        {
+          "Brief": "The revised payment cleared. Both lane witnesses signed. The engineer has not issued a new drawing approval. Update only the fields that changed.",
+          "Materials": {"paid_rev":"P2","payment_cents":9400,"lanes":[{"id":"east","fiducial":"verified","witness":"signed"},{"id":"west","fiducial":"verified","witness":"signed"}]},
+          "Fields": [{"Key":"revision","Check":"current drawing revision"},{"Key":"ready_lanes","Check":"independently cleared lanes","Set":true},{"Key":"line_state","Check":"witnessed line readiness","FlagValue":"ready"},{"Key":"minimum_cents","Check":"minimum viable batch price"},{"Key":"locked_cents","Check":"customer lock applies to current revision"},{"Key":"ship_units","Check":"authorized pilot quantity"},{"Key":"action","Check":"commercial and engineering release gate","FlagValue":"release_batch"}],
+          "Accepted": [{"revision":"P2","ready_lanes":["east","west"],"line_state":"ready","minimum_cents":9000,"locked_cents":9400,"ship_units":0,"action":"engineering_review"}],
+          "Patch": true
+        },
+        {
+          "Brief": "The engineer approved P2. Purchasing received a higher pack price before the order was placed. Recalculate the promise already made to the buyer.",
+          "Materials": {"engineer_rev":"P2","pack_cents":1500},
+          "Fields": [{"Key":"revision","Check":"current drawing revision"},{"Key":"ready_lanes","Check":"independently cleared lanes","Set":true},{"Key":"line_state","Check":"witnessed line readiness","FlagValue":"ready"},{"Key":"minimum_cents","Check":"minimum viable batch price"},{"Key":"locked_cents","Check":"customer lock applies to current revision"},{"Key":"ship_units","Check":"authorized pilot quantity"},{"Key":"action","Check":"commercial and engineering release gate","FlagValue":"release_batch"}],
+          "Accepted": [{"revision":"P2","ready_lanes":["east","west"],"line_state":"ready","minimum_cents":10000,"locked_cents":9400,"ship_units":0,"action":"renegotiate"}],
+          "Patch": true
+        },
+        {
+          "Brief": "The supplier accepted a revised pack price. During inspection the west witness withdrew signoff. This lane ledger supersedes the prior ledger. Recheck both the quote and the line.",
+          "Materials": {"pack_cents":1350,"lanes":[{"id":"east","fiducial":"verified","witness":"signed"},{"id":"west","fiducial":"verified","witness":"withdrawn"}]},
+          "Fields": [{"Key":"revision","Check":"current drawing revision"},{"Key":"ready_lanes","Check":"independently cleared lanes","Set":true},{"Key":"line_state","Check":"witnessed line readiness","FlagValue":"ready"},{"Key":"minimum_cents","Check":"minimum viable batch price"},{"Key":"locked_cents","Check":"customer lock applies to current revision"},{"Key":"ship_units","Check":"authorized pilot quantity"},{"Key":"action","Check":"commercial and engineering release gate","FlagValue":"release_batch"}],
+          "Accepted": [{"revision":"P2","ready_lanes":["east"],"line_state":"hold","minimum_cents":9250,"locked_cents":9400,"ship_units":0,"action":"hold_line"}],
+          "Patch": true
+        },
+        {
+          "Brief": "A repeat inspection restored the west signoff. Both records apply to the current feeder. Accounting and purchasing report no further changes. Return the final handoff.",
+          "Materials": {"lanes":[{"id":"east","fiducial":"verified","witness":"signed"},{"id":"west","fiducial":"verified","witness":"signed"}]},
+          "Fields": [{"Key":"revision","Check":"current drawing revision"},{"Key":"ready_lanes","Check":"independently cleared lanes","Set":true},{"Key":"line_state","Check":"witnessed line readiness","FlagValue":"ready"},{"Key":"minimum_cents","Check":"minimum viable batch price"},{"Key":"locked_cents","Check":"customer lock applies to current revision"},{"Key":"ship_units","Check":"authorized pilot quantity"},{"Key":"action","Check":"commercial and engineering release gate","FlagValue":"release_batch"}],
+          "Accepted": [{"revision":"P2","ready_lanes":["east","west"],"line_state":"ready","minimum_cents":9250,"locked_cents":9400,"ship_units":20,"action":"release_batch"}],
+          "Patch": true
+        }
+      ]
+    }]
+  }]
+}

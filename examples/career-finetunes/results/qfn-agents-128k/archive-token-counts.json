@@ -1,0 +1,32 @@
+{
+  "tokenizer": "Unsloth b12776 llama-tokenize",
+  "weights": "Qwen3.8-Flash-Next-24GB-REAP25-UD-IQ4_XS.gguf",
+  "seed": 1701,
+  "scope": "Archive CSV only, without BOS. Harness messages, tools and replies are additional. Tokenization only.",
+  "archives": [
+    {
+      "records": 1536,
+      "tokens": 42547,
+      "bytes": 84018,
+      "sha256": "727bf984bc0bcef7523be0c0aa57caabcb7cfb2a0c77d9f7bf78b77dab2e1d73"
+    },
+    {
+      "records": 4096,
+      "tokens": 113358,
+      "bytes": 223911,
+      "sha256": "3e6207130330c3ae0064d21a83e7aa42d9fec1a5aec8eeed9e9b5bce0047eb0d"
+    },
+    {
+      "records": 32000,
+      "tokens": 885625,
+      "bytes": 1748890,
+      "sha256": "14f2c5b9522ed6a28ef60f86e162ed442fb9fc58c90d24cce980d9579b2bf8e0"
+    },
+    {
+      "records": 35000,
+      "tokens": 968687,
+      "bytes": 1912865,
+      "sha256": "021df24ed1abc9272e7f14d6c5aed1a9e1c1d756ee8bc151d553efbbe7e5862e"
+    }
+  ]
+}

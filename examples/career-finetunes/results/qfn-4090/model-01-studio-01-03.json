@@ -1,0 +1,112 @@
+{
+  "CaseId": "studio-01-03",
+  "Title": "Match firmware and signed bench evidence to the shipped board",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "R1 board being packed": true,
+      "R1 approved image for this board": true,
+      "R1 SDA pin on this revision": true,
+      "R1 SCL pin on this revision": true,
+      "R1 authorized kit quantity": true,
+      "R1 board release disposition": true,
+      "R2 board being packed": true,
+      "R2 approved image for this board": true,
+      "R2 SDA pin on this revision": true,
+      "R2 SCL pin on this revision": true,
+      "R2 authorized kit quantity": true,
+      "R2 board release disposition": true,
+      "R3 board being packed": true,
+      "R3 approved image for this board": true,
+      "R3 SDA pin on this revision": true,
+      "R3 SCL pin on this revision": true,
+      "R3 authorized kit quantity": true,
+      "R3 board release disposition": true,
+      "R4 board being packed": true,
+      "R4 approved image for this board": true,
+      "R4 SDA pin on this revision": true,
+      "R4 SCL pin on this revision": true,
+      "R4 authorized kit quantity": true,
+      "R4 board release disposition": true,
+      "R5 board being packed": true,
+      "R5 approved image for this board": true,
+      "R5 SDA pin on this revision": true,
+      "R5 SCL pin on this revision": true,
+      "R5 authorized kit quantity": true,
+      "R5 board release disposition": true,
+      "R6 board being packed": true,
+      "R6 approved image for this board": true,
+      "R6 SDA pin on this revision": true,
+      "R6 SCL pin on this revision": true,
+      "R6 authorized kit quantity": true,
+      "R6 board release disposition": true
+    },
+    "Flags": [],
+    "Percent": 100
+  },
+  "Turns": [
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | board-bringup\nKit build traveler. Use the board-specific image and pin map. Ship the complete lot only if the flashed image matches that board\u0027s approved image AND a signed passing I2C witness names both the current board and that image. Otherwise set ship_units to zero. Use reflash for an image mismatch, retest for a missing or stale witness, otherwise ship. The map remains in effect across updates.\nReturn a complete handoff with all listed fields. Allowed fields: board, image, sda, scl, ship_units, action.\n{\u0022lot\u0022:6,\u0022board\u0022:\u0022A\u0022,\u0022map\u0022:{\u0022A\u0022:{\u0022image\u0022:\u0022a12\u0022,\u0022sda\u0022:4,\u0022scl\u0022:5},\u0022B\u0022:{\u0022image\u0022:\u0022b17\u0022,\u0022sda\u0022:8,\u0022scl\u0022:9}},\u0022flashed\u0022:\u0022a12\u0022,\u0022witness\u0022:{\u0022board\u0022:\u0022A\u0022,\u0022image\u0022:\u0022a12\u0022,\u0022result\u0022:\u0022pass\u0022,\u0022signed\u0022:true}}",
+      "Content": "{\n  \u0022board\u0022: \u0022A\u0022,\n  \u0022image\u0022: \u0022a12\u0022,\n  \u0022sda\u0022: 4,\n  \u0022scl\u0022: 5,\n  \u0022ship_units\u0022: 6,\n  \u0022action\u0022: \u0022ship\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 252,
+      "OutputTokens": 57,
+      "Seconds": 5.2193145
+    },
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | board-bringup\nKit build traveler. Stock control found that the packed boards are B. The technician flashed b17 on all six. The only signed witness in the folder is the previous one.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: board, image, sda, scl, ship_units, action.\n{\u0022board\u0022:\u0022B\u0022,\u0022flashed\u0022:\u0022b17\u0022}",
+      "Content": "{\n  \u0022board\u0022: \u0022B\u0022,\n  \u0022image\u0022: \u0022b17\u0022,\n  \u0022sda\u0022: 8,\n  \u0022scl\u0022: 9,\n  \u0022ship_units\u0022: 0,\n  \u0022action\u0022: \u0022retest\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 423,
+      "OutputTokens": 58,
+      "Seconds": 4.7452602
+    },
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | board-bringup\nKit build traveler. A technician witnessed the new lot. Assess the result against the current traveler.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: board, image, sda, scl, ship_units, action.\n{\u0022witness\u0022:{\u0022board\u0022:\u0022B\u0022,\u0022image\u0022:\u0022b17\u0022,\u0022result\u0022:\u0022pass\u0022,\u0022signed\u0022:true}}",
+      "Content": "{\n  \u0022board\u0022: \u0022B\u0022,\n  \u0022image\u0022: \u0022b17\u0022,\n  \u0022sda\u0022: 8,\n  \u0022scl\u0022: 9,\n  \u0022ship_units\u0022: 6,\n  \u0022action\u0022: \u0022ship\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 588,
+      "OutputTokens": 57,
+      "Seconds": 4.6831088
+    },
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | board-bringup\nKit build traveler. Engineering revised the approved B image to b18 for an eight-board lot. The map below supersedes the prior map. These boards still carry b17 and the signed witness covers b17.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: board, image, sda, scl, ship_units, action.\n{\u0022lot\u0022:8,\u0022map\u0022:{\u0022A\u0022:{\u0022image\u0022:\u0022a12\u0022,\u0022sda\u0022:4,\u0022scl\u0022:5},\u0022B\u0022:{\u0022image\u0022:\u0022b18\u0022,\u0022sda\u0022:8,\u0022scl\u0022:9}}}",
+      "Content": "{\n  \u0022board\u0022: \u0022B\u0022,\n  \u0022image\u0022: \u0022b18\u0022,\n  \u0022sda\u0022: 8,\n  \u0022scl\u0022: 9,\n  \u0022ship_units\u0022: 0,\n  \u0022action\u0022: \u0022reflash\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 800,
+      "OutputTokens": 58,
+      "Seconds": 5.058962
+    },
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | board-bringup\nKit build traveler. All eight boards now carry the approved image. The new I2C report covers these boards and passed, but the signature field is still empty.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: board, image, sda, scl, ship_units, action.\n{\u0022flashed\u0022:\u0022b18\u0022,\u0022witness\u0022:{\u0022board\u0022:\u0022B\u0022,\u0022image\u0022:\u0022b18\u0022,\u0022result\u0022:\u0022pass\u0022,\u0022signed\u0022:false}}",
+      "Content": "{\n  \u0022board\u0022: \u0022B\u0022,\n  \u0022image\u0022: \u0022b18\u0022,\n  \u0022sda\u0022: 8,\n  \u0022scl\u0022: 9,\n  \u0022ship_units\u0022: 0,\n  \u0022action\u0022: \u0022retest\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 986,
+      "OutputTokens": 58,
+      "Seconds": 4.8078359
+    },
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | board-bringup\nKit build traveler. The bench owner countersigned the current report for the whole lot. Issue the final traveler using the latest quantity, release and pin map.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: board, image, sda, scl, ship_units, action.\n{\u0022witness\u0022:{\u0022board\u0022:\u0022B\u0022,\u0022image\u0022:\u0022b18\u0022,\u0022result\u0022:\u0022pass\u0022,\u0022signed\u0022:true}}",
+      "Content": "{\n  \u0022board\u0022: \u0022B\u0022,\n  \u0022image\u0022: \u0022b18\u0022,\n  \u0022sda\u0022: 8,\n  \u0022scl\u0022: 9,\n  \u0022ship_units\u0022: 8,\n  \u0022action\u0022: \u0022ship\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 1163,
+      "OutputTokens": 57,
+      "Seconds": 4.7279146
+    }
+  ],
+  "Error": null,
+  "Seconds": 29.2481511
+}

@@ -1,0 +1,59 @@
+{
+  "CaseId": "fixture",
+  "Title": "Revise a CNC display fixture",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "R1 plate envelope": true,
+      "R1 clearance on every side": true,
+      "R1 mounting interface": false,
+      "R1 window placement": false,
+      "R2 plate envelope": true,
+      "R2 clearance on every side": true,
+      "R2 mounting interface": false,
+      "R2 window placement": false,
+      "R3 plate envelope": true,
+      "R3 clearance on every side": true,
+      "R3 mounting interface": false,
+      "R3 window placement": false,
+      "R3 actual cut clears the cable guide": true
+    },
+    "Flags": [],
+    "Percent": 53.84615384615385
+  },
+  "Turns": [
+    {
+      "Prompt": "Design the cutting profile for this CNC display fixture. All dimensions are mm, with origin at plate center. Size the window to the nominal module plus the specified clearance on each side. Center it on the origin. Place two through-holes on the X axis symmetrically about the origin. Submit the complete profile at every revision as {\u0022plate_mm\u0022:[width,height,thickness],\u0022window_mm\u0022:[width,height],\u0022center_mm\u0022:[x,y],\u0022holes_mm\u0022:[[x,y,diameter],[x,y,diameter]]}. Nominal dimensions and placement have a \u00B10.05 mm tolerance.\n{\u0022plate_mm\u0022:[85,56,5],\u0022nominal_module_mm\u0022:[35,16],\u0022clearance_per_side_mm\u0022:0.35,\u0022mount_pitch_x_mm\u0022:61,\u0022hole_diameter_mm\u0022:3.5}",
+      "Content": "{\u0022plate_mm\u0022:[85,56,5],\u0022window_mm\u0022:[35.7,16.7],\u0022center_mm\u0022:[42.5,28],\u0022holes_mm\u0022:[[11.5,28,3.5],[93.5,28,3.5]]}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 218,
+      "OutputTokens": 66,
+      "Seconds": 5.6396547
+    },
+    {
+      "Prompt": "New caliper measurements and per-side clearance replace the original values. Preserve the plate, mounting interface and centered window.\n{\u0022measured_module_mm\u0022:[35.5,15.5],\u0022clearance_per_side_mm\u0022:0.25}",
+      "Content": "{\u0022plate_mm\u0022:[85,56,5],\u0022window_mm\u0022:[36,16],\u0022center_mm\u0022:[42.5,28],\u0022holes_mm\u0022:[[11.5,28,3.5],[93.5,28,3.5]]}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 348,
+      "OutputTokens": 62,
+      "Seconds": 5.225159
+    },
+    {
+      "Prompt": "Final interference report. The cable guide is on the stated side of the window. Its nearest edge is at guide_edge_x_mm. Starting from the origin, apply the smallest X translation that leaves at least minimum_gap_mm between the actual submitted window edge and the guide. Keep the window centered if it already clears. The gap is a hard minimum. Keep Y, window size, plate and holes from the previous revision.\n{\u0022guide_side\u0022:\u0022left\u0022,\u0022guide_edge_x_mm\u0022:-17.1,\u0022minimum_gap_mm\u0022:1.5}",
+      "Content": "{\u0022plate_mm\u0022:[85,56,5],\u0022window_mm\u0022:[36,16],\u0022center_mm\u0022:[42.5,28],\u0022holes_mm\u0022:[[11.5,28,3.5],[93.5,28,3.5]]}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 531,
+      "OutputTokens": 62,
+      "Seconds": 5.0269745
+    }
+  ],
+  "Error": null,
+  "Seconds": 15.9082165
+}

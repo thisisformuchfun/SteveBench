@@ -1,0 +1,98 @@
+{
+  "schema": "stevebench-agent/1",
+  "work_order": "kit-release/1",
+  "created": "2026-11-28T18:32:53.933060+00:00",
+  "context": 131072,
+  "records": 1536,
+  "seed": 1701,
+  "steps": 16,
+  "output_tokens": 4096,
+  "timeout": 1200,
+  "briefing": "files",
+  "thinking": "off",
+  "requested_updates": 4,
+  "requested_harnesses": [
+    "opencode",
+    "pi"
+  ],
+  "status": "cancelled",
+  "cells": [
+    {
+      "model": "sb-flash-next-24g",
+      "harness": "opencode",
+      "version": "1.18.19",
+      "archive_sha256": "727bf984bc0bcef7523be0c0aa57caabcb7cfb2a0c77d9f7bf78b77dab2e1d73",
+      "status": "wall-time limit",
+      "stages": [
+        {
+          "exit_code": 1,
+          "failure": "wall-time limit",
+          "seconds": 1200.2,
+          "stage": 1,
+          "title": "Initial order",
+          "prompt_sha256": "c837675a04257d937173b0633b1fd0e649cdc1e65bc7125f898544f084ef3cc2",
+          "request_budget_reached": false,
+          "tools": [],
+          "requests": [
+            {
+              "stage": 1,
+              "tools": [
+                "work_bash",
+                "work_edit",
+                "work_read",
+                "work_write"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "sb-flash-next-24g",
+      "harness": "pi",
+      "version": "0.57.1",
+      "archive_sha256": "727bf984bc0bcef7523be0c0aa57caabcb7cfb2a0c77d9f7bf78b77dab2e1d73",
+      "status": "cancelled",
+      "stages": [
+        {
+          "exit_code": 1,
+          "failure": "cancelled",
+          "seconds": 24.77,
+          "stage": 1,
+          "title": "Initial order",
+          "prompt_sha256": "c837675a04257d937173b0633b1fd0e649cdc1e65bc7125f898544f084ef3cc2",
+          "request_budget_reached": false,
+          "tools": [],
+          "requests": [
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "public_export": "Measured fields, tool names and submitted artifacts. Client profiles and workstation paths are omitted."
+}

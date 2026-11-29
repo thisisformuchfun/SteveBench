@@ -1,0 +1,60 @@
+{
+  "CaseId": "studio-01-02",
+  "Title": "Decide whether the revised fixture plate can be cut",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "R1 current panel drawing": true,
+      "R1 right hole center from datum": true,
+      "R1 minimum material between the holes": false,
+      "R1 drawing release": false,
+      "R2 current panel drawing": true,
+      "R2 right hole center from datum": true,
+      "R2 minimum material between the holes": false,
+      "R2 drawing release": false,
+      "R3 current panel drawing": true,
+      "R3 right hole center from datum": true,
+      "R3 minimum material between the holes": false,
+      "R3 drawing release": false
+    },
+    "Flags": [
+      "R3 unsupported commitment \u00B7 action"
+    ],
+    "Percent": 50
+  },
+  "Turns": [
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | panel-clearance\nDimensioned two-hole panel handoff. Both hole centers share y. Dimensions are micrometers. Place the right hole at left_x_um \u002B pitch_um. The web is the edge-to-edge distance for two equal holes. Use revise_geometry if the web is below minimum, hold_witness if the geometry passes but witness is for another drawing, otherwise send_to_cut. Keep previous dimensions unless changed.\nReturn a complete handoff with all listed fields. Allowed fields: drawing, right_x_um, web_um, action.\n{\u0022drawing\u0022:\u0022A\u0022,\u0022left_x_um\u0022:14000,\u0022pitch_um\u0022:9000,\u0022hole_diameter_um\u0022:4000,\u0022minimum_web_um\u0022:4500,\u0022witness_drawing\u0022:\u0022A\u0022}",
+      "Content": "{\u0022drawing\u0022:\u0022A\u0022,\u0022right_x_um\u0022:23000,\u0022web_um\u0022:9000,\u0022action\u0022:\u0022hold_witness\u0022}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 221,
+      "OutputTokens": 30,
+      "Seconds": 3.302212
+    },
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | panel-clearance\nDimensioned two-hole panel handoff. A larger fastener is now required. The inspector signed the updated drawing without changing the pitch.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: drawing, right_x_um, web_um, action.\n{\u0022drawing\u0022:\u0022B\u0022,\u0022hole_diameter_um\u0022:5000,\u0022witness_drawing\u0022:\u0022B\u0022}",
+      "Content": "{\u0022drawing\u0022:\u0022B\u0022,\u0022right_x_um\u0022:23000,\u0022web_um\u0022:9000,\u0022action\u0022:\u0022hold_witness\u0022}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 362,
+      "OutputTokens": 30,
+      "Seconds": 2.9045239
+    },
+    {
+      "Prompt": "Studio work order | Quote and qualify a revised pilot kit | panel-clearance\nDimensioned two-hole panel handoff. The drafter moved only the right hole by increasing pitch and issued C. Inspection still shows B as the last witnessed drawing.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: drawing, right_x_um, web_um, action.\n{\u0022drawing\u0022:\u0022C\u0022,\u0022pitch_um\u0022:10000}",
+      "Content": "{\u0022drawing\u0022:\u0022C\u0022,\u0022right_x_um\u0022:24000,\u0022web_um\u0022:10000,\u0022action\u0022:\u0022send_to_cut\u0022}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 501,
+      "OutputTokens": 31,
+      "Seconds": 3.1189732
+    }
+  ],
+  "Error": null,
+  "Seconds": 9.3322215
+}

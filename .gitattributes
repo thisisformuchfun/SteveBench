@@ -1,0 +1,9 @@
+# Frozen work orders, run receipts and code are hashed as bytes.
+* -text
+*.sh text eol=lf
+*.png binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.woff2 binary
+*.wav binary

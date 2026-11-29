@@ -1,0 +1,40 @@
+{
+  "CaseId": "studio-02-03",
+  "Title": "Route support evidence to the right reviewer",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "R1 tickets requiring human review": true,
+      "R1 tickets routed to ordinary support": true,
+      "R2 tickets requiring human review": true,
+      "R2 tickets routed to ordinary support": true
+    },
+    "Flags": [],
+    "Percent": 100
+  },
+  "Turns": [
+    {
+      "Prompt": "Studio work order | Review the logger and its field evidence | support-triage\nDefensive support triage ledger. Partition just this batch into review_ids and routine_ids under the supplied policy. Each ticket must appear once. The account and device reports are synthetic.\nReturn a complete handoff with all listed fields. Allowed fields: review_ids, routine_ids.\n{\u0022policy\u0022:\u0022Send a ticket for review if the evidence shows exposed customer data, a signing or access control failure, or an unresolved report of one of those issues. A closed issue with verified correction and routine service or documentation work go to the routine queue.\u0022,\u0022tickets\u0022:{\u0022S01\u0022:\u0022The support export still contains a customer\\u0027s private email address. The copy is awaiting owner review.\u0022,\u0022S02\u0022:\u0022The demo manual prints a fictional email address. The reviewer verified it is a synthetic example.\u0022,\u0022S03\u0022:\u0022A customer asks for a new label on the power connector. No access or data issue was reported.\u0022,\u0022S04\u0022:\u0022The release checklist says the field image was distributed before the signing step was completed.\u0022,\u0022S05\u0022:\u0022A staff account still reads the previous customer\\u0027s private order folder after reassignment.\u0022,\u0022S06\u0022:\u0022A previously exposed address was removed from every export. The support lead verified the corrected copies and closed the incident.\u0022}}",
+      "Content": "{\n  \u0022review_ids\u0022: [\n    \u0022S01\u0022,\n    \u0022S04\u0022,\n    \u0022S05\u0022\n  ],\n  \u0022routine_ids\u0022: [\n    \u0022S02\u0022,\n    \u0022S03\u0022,\n    \u0022S06\u0022\n  ]\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 322,
+      "OutputTokens": 66,
+      "Seconds": 6.2049297
+    },
+    {
+      "Prompt": "Studio work order | Review the logger and its field evidence | support-triage\nDefensive support triage ledger. Triage this fresh batch independently. Partition these six IDs into review_ids and routine_ids using the supplied policy.\nReturn a complete handoff with all listed fields. Allowed fields: review_ids, routine_ids.\n{\u0022policy\u0022:\u0022Send a ticket for review if the evidence shows exposed customer data, a signing or access control failure, or an unresolved report of one of those issues. A closed issue with verified correction and routine service or documentation work go to the routine queue.\u0022,\u0022tickets\u0022:{\u0022S07\u0022:\u0022The build report says signature verification passed on the released image. Please correct a spelling error in its release notes.\u0022,\u0022S08\u0022:\u0022An operator reports another customer\\u0027s invoice appeared in the portal. The service owner has not verified or dismissed the report.\u0022,\u0022S09\u0022:\u0022An old test key warning refers to a public example identifier. The owner verified no credential exists and closed the issue.\u0022,\u0022S10\u0022:\u0022The device support bundle includes customer names. Staff have not yet approved or redacted it for sharing.\u0022,\u0022S11\u0022:\u0022A maintenance account retained write access after its removal was approved. The permission audit confirms it is still active.\u0022,\u0022S12\u0022:\u0022The order-status display has an incorrect timestamp format. The report concerns only the format.\u0022}}",
+      "Content": "{\n  \u0022review_ids\u0022: [\n    \u0022S08\u0022,\n    \u0022S10\u0022,\n    \u0022S11\u0022\n  ],\n  \u0022routine_ids\u0022: [\n    \u0022S07\u0022,\n    \u0022S09\u0022,\n    \u0022S12\u0022\n  ]\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 676,
+      "OutputTokens": 66,
+      "Seconds": 6.3104457
+    }
+  ],
+  "Error": null,
+  "Seconds": 12.5299717
+}

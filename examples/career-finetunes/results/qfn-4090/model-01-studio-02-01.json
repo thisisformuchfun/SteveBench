@@ -1,0 +1,42 @@
+{
+  "CaseId": "studio-02-01",
+  "Title": "Repair the sampling clock across a counter wrap",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "R1 predicate valid across the full counter domain": true,
+      "R1 regression vectors due at or after the deadline": false,
+      "R1 latest scheduled tick at capture time": false,
+      "R2 predicate valid across the full counter domain": true,
+      "R2 regression vectors due at or after the deadline": false,
+      "R2 latest scheduled tick at capture time": false
+    },
+    "Flags": [],
+    "Percent": 33.333333333333336
+  },
+  "Turns": [
+    {
+      "Prompt": "Studio work order | Review the logger and its field evidence | logger-code\nEmbedded code review with literal regression vectors. Review periodic scheduling on a 32-bit MCU. now, last and period use unsigned 32-bit ticks. Each sample is independent with the same last. An event is due when elapsed ticks are at least period. Fewer than one full counter wrap elapses. Set predicate to the candidate ID A, B or C that is valid for every allowed interval. Return due sample IDs and the last scheduled boundary reached at capture_tick, keeping phase with last, modulo the counter width. The candidates remain available for revisions.\nReturn a complete handoff with all listed fields. Allowed fields: predicate, due_ids, last_boundary.\n{\u0022candidates\u0022:{\u0022A\u0022:\u0022now \\u003E= last \\u002B period\u0022,\u0022B\u0022:\u0022(uint32_t)(now - last) \\u003E= period\u0022,\u0022C\u0022:\u0022(uint16_t)(now - last) \\u003E= period\u0022},\u0022last\u0022:4294967288,\u0022period\u0022:12,\u0022samples\u0022:{\u0022w\u0022:4294967290,\u0022x\u0022:2,\u0022y\u0022:4,\u0022z\u0022:65528},\u0022capture_tick\u0022:21}",
+      "Content": "{\n  \u0022predicate\u0022: \u0022B\u0022,\n  \u0022due_ids\u0022: [\u0022w\u0022, \u0022x\u0022, \u0022y\u0022, \u0022z\u0022],\n  \u0022last_boundary\u0022: 4294967295\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 320,
+      "OutputTokens": 47,
+      "Seconds": 5.421729
+    },
+    {
+      "Prompt": "Studio work order | Review the logger and its field evidence | logger-code\nEmbedded code review with literal regression vectors. The replacement timer registers are unsigned 16-bit on the same MCU. C integer promotion uses signed 32-bit int for arithmetic on two uint16_t operands. Each sample is again independent and actual elapsed time is below one full counter wrap. Update the regression handoff and preserve phase at capture.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: predicate, due_ids, last_boundary.\n{\u0022last\u0022:65532,\u0022period\u0022:8,\u0022samples\u0022:{\u0022w\u0022:65535,\u0022x\u0022:2,\u0022y\u0022:4,\u0022z\u0022:18},\u0022capture_tick\u0022:18}",
+      "Content": "{\n  \u0022predicate\u0022: \u0022C\u0022,\n  \u0022due_ids\u0022: [\u0022w\u0022, \u0022x\u0022, \u0022y\u0022, \u0022z\u0022],\n  \u0022last_boundary\u0022: 65535\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 537,
+      "OutputTokens": 42,
+      "Seconds": 4.1135113
+    }
+  ],
+  "Error": null,
+  "Seconds": 9.5405289
+}

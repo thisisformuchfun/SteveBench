@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>SteveBenchmark</AssemblyName>
+    <ApplicationIcon>Assets\stevebench.ico</ApplicationIcon>
+    <Version>0.5.1</Version>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+    <Resource Include="Assets\sunrise.png;Assets\barlow-bold.ttf;Assets\space-mono.ttf;Assets\first-light.wav;Assets\stevebench.ico" />
+    <EmbeddedResource Include="Assets\*-LICENSE.txt" />
+    <EmbeddedResource Include="Assets\catalog.json" LogicalName="SteveBenchmark.catalog.json" />
+    <EmbeddedResource Include="Assets\llama-architectures.txt" LogicalName="SteveBenchmark.architectures.txt" />
+    <EmbeddedResource Include="..\evidence\freecad-release.json" LogicalName="SteveBenchmark.release.json" />
+  </ItemGroup>
+</Project>

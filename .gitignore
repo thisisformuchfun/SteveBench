@@ -1,0 +1,11 @@
+/build/
+/app/
+/share/
+**/bin/
+**/obj/
+**/__pycache__/
+*.pyc
+.vs/
+*.user
+*.gguf
+*.safetensors

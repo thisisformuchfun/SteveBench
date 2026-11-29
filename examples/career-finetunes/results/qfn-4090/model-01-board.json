@@ -1,0 +1,30 @@
+{
+  "CaseId": "board",
+  "Title": "Route a two-net LED board",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "supply connects and clears keepout": false,
+      "return connects and clears keepout": false,
+      "nets isolated along whole traces": false,
+      "legal routing within length budget": false
+    },
+    "Flags": [],
+    "Percent": 0
+  },
+  "Turns": [
+    {
+      "Prompt": "On a single-layer board use integer grid vertices x=0..12, y=0..8, boundaries included. The LED supply connects (1,2) and (11,2). Return connects (1,6) and (11,6). A connector keepout occupies every vertex x=5..7, y=1..6 inclusive. Route both nets as axis-aligned polylines. Every traversed grid vertex counts, including between waypoints. Each net must be simple (no retracing), the nets may never share a vertex, and combined Manhattan length must be at most 28 grid units. Give {\u0022supply\u0022:[[x,y],...],\u0022return\u0022:[[x,y],...]}. Either endpoint order is fine.",
+      "Content": "{\n  \u0022supply\u0022: [\n    [1, 2],\n    [5, 2],\n    [5, 6],\n    [11, 6]\n  ],\n  \u0022return\u0022: [\n    [11, 2],\n    [7, 2],\n    [7, 6],\n    [1, 6]\n  ]\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 202,
+      "OutputTokens": 88,
+      "Seconds": 7.4946798
+    }
+  ],
+  "Error": null,
+  "Seconds": 7.4972134
+}

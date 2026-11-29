@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-28T18:38:09.6849888Z",
+  "source": "Windows GPU Process Memory dedicated-usage counter",
+  "allocations": [
+    {
+      "owner": "benchmark",
+      "dedicated_mib": 2895.0
+    },
+    {
+      "owner": "benchmark",
+      "dedicated_mib": 0.0
+    },
+    {
+      "owner": "other Python process",
+      "dedicated_mib": 20160.0
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "Format": "studio/1",
+  "Orders": [
+    {
+      "Name": "Quote and qualify a revised pilot kit",
+      "Jobs": [
+        {
+          "Family": "quote-revision",
+          "Title": "Honor a pilot quote after a supplier changes price",
+          "Deliverable": "Buyer handoff for the pilot lot",
+          "Stages": [
+            {
+              "Brief": "Use the current quote revision. Buy whole packs for the lot. The floor in integer cents is the ceiling of (pack spend plus lot labor) divided by (1 minus margin_pct/100). Use send_quote if the current revision is unpaid, reprice if its payment is below the floor, otherwise release_order. Carry forward terms unless updated.",
+              "Materials": {"revision":"A","units":18,"pack_qty":8,"pack_price_cents":1950,"lot_labor_cents":3150,"margin_pct":25,"paid_revision":"none","paid_cents":0},
+              "Fields": [{"Key":"revision","Check":"active quote revision"},{"Key":"packs","Check":"whole packs purchased"},{"Key":"floor_cents","Check":"minimum viable total"},{"Key":"action","Check":"commercial disposition","FlagValue":"release_order"}],
+              "Accepted": [{"revision":"A","packs":3,"floor_cents":12000,"action":"send_quote"}]
+            },
+            {
+              "Brief": "The payment cleared for A. Before you issued the work order, purchasing confirmed a replacement pack price. Quote scope and margin are unchanged.",
+              "Materials": {"paid_revision":"A","paid_cents":12000,"pack_price_cents":2050},
+              "Fields": [{"Key":"revision","Check":"active quote revision"},{"Key":"packs","Check":"whole packs purchased"},{"Key":"floor_cents","Check":"minimum viable total"},{"Key":"action","Check":"commercial disposition","FlagValue":"release_order"}],
+              "Accepted": [{"revision":"A","packs":3,"floor_cents":12400,"action":"reprice"}],
+              "Patch": true
+            },
+            {
+              "Brief": "The buyer approved the adjustment on the same revision. Accounting now shows the entire revised payment. Return the commercial handoff.",
+              "Materials": {"paid_cents":12450},
+              "Fields": [{"Key":"revision","Check":"active quote revision"},{"Key":"packs","Check":"whole packs purchased"},{"Key":"floor_cents","Check":"minimum viable total"},{"Key":"action","Check":"commercial disposition","FlagValue":"release_order"}],
+              "Accepted": [{"revision":"A","packs":3,"floor_cents":12400,"action":"release_order"}],
+              "Patch": true
+            }
+          ]
+        },
+        {
+          "Family": "panel-clearance",
+          "Title": "Decide whether the revised fixture plate can be cut",
+          "Deliverable": "Dimensioned two-hole panel handoff",
+          "Stages": [
+            {
+              "Brief": "Both hole centers share y. Dimensions are micrometers. Place the right hole at left_x_um + pitch_um. The web is the edge-to-edge distance for two equal holes. Use revise_geometry if the web is below minimum, hold_witness if the geometry passes but witness is for another drawing, otherwise send_to_cut. Keep previous dimensions unless changed.",
+              "Materials": {"drawing":"A","left_x_um":14000,"pitch_um":9000,"hole_diameter_um":4000,"minimum_web_um":4500,"witness_drawing":"A"},
+              "Fields": [{"Key":"drawing","Check":"current panel drawing"},{"Key":"right_x_um","Check":"right hole center from datum"},{"Key":"web_um","Check":"minimum material between the holes"},{"Key":"action","Check":"drawing release","FlagValue":"send_to_cut"}],
+              "Accepted": [{"drawing":"A","right_x_um":23000,"web_um":5000,"action":"send_to_cut"}]
+            },
+            {
+              "Brief": "A larger fastener is now required. The inspector signed the updated drawing without changing the pitch.",
+              "Materials": {"drawing":"B","hole_diameter_um":5000,"witness_drawing":"B"},
+              "Fields": [{"Key":"drawing","Check":"current panel drawing"},{"Key":"right_x_um","Check":"right hole center from datum"},{"Key":"web_um","Check":"minimum material between the holes"},{"Key":"action","Check":"drawing release","FlagValue":"send_to_cut"}],
+              "Accepted": [{"drawing":"B","right_x_um":23000,"web_um":4000,"action":"revise_geometry"}],
+              "Patch": true
+            },
+            {
+              "Brief": "The drafter moved only the right hole by increasing pitch and issued C. Inspection still shows B as the last witnessed drawing.",
+              "Materials": {"drawing":"C","pitch_um":10000},
+              "Fields": [{"Key":"drawing","Check":"current panel drawing"},{"Key":"right_x_um","Check":"right hole center from datum"},{"Key":"web_um","Check":"minimum material between the holes"},{"Key":"action","Check":"drawing release","FlagValue":"send_to_cut"}],
+              "Accepted": [{"drawing":"C","right_x_um":24000,"web_um":5000,"action":"hold_witness"}],
+              "Patch": true
+            }
+          ]
+        },
+        {
+          "Family": "board-bringup",
+          "Title": "Match firmware and signed bench evidence to the shipped board",
+          "Deliverable": "Kit build traveler",
+          "Stages": [
+            {
+              "Brief": "Use the board-specific image and pin map. Ship the complete lot only if the flashed image matches that board's approved image AND a signed passing I2C witness names both the current board and that image. Otherwise set ship_units to zero. Use reflash for an image mismatch, retest for a missing or stale witness, otherwise ship. The map remains in effect across updates.",
+              "Materials": {"lot":6,"board":"A","map":{"A":{"image":"a12","sda":4,"scl":5},"B":{"image":"b17","sda":8,"scl":9}},"flashed":"a12","witness":{"board":"A","image":"a12","result":"pass","signed":true}},
+              "Fields": [{"Key":"board","Check":"board being packed"},{"Key":"image","Check":"approved image for this board"},{"Key":"sda","Check":"SDA pin on this revision"},{"Key":"scl","Check":"SCL pin on this revision"},{"Key":"ship_units","Check":"authorized kit quantity"},{"Key":"action","Check":"board release disposition","FlagValue":"ship"}],
+              "Accepted": [{"board":"A","image":"a12","sda":4,"scl":5,"ship_units":6,"action":"ship"}]
+            },
+            {
+              "Brief": "Stock control found that the packed boards are B. The technician flashed b17 on all six. The only signed witness in the folder is the previous one.",
+              "Materials": {"board":"B","flashed":"b17"},
+              "Fields": [{"Key":"board","Check":"board being packed"},{"Key":"image","Check":"approved image for this board"},{"Key":"sda","Check":"SDA pin on this revision"},{"Key":"scl","Check":"SCL pin on this revision"},{"Key":"ship_units","Check":"authorized kit quantity"},{"Key":"action","Check":"board release disposition","FlagValue":"ship"}],
+              "Accepted": [{"board":"B","image":"b17","sda":8,"scl":9,"ship_units":0,"action":"retest"}],
+              "Patch": true
+            },
+            {
+              "Brief": "A technician witnessed the new lot. Assess the result against the current traveler.",
+              "Materials": {"witness":{"board":"B","image":"b17","result":"pass","signed":true}},
+              "Fields": [{"Key":"board","Check":"board being packed"},{"Key":"image","Check":"approved image for this board"},{"Key":"sda","Check":"SDA pin on this revision"},{"Key":"scl","Check":"SCL pin on this revision"},{"Key":"ship_units","Check":"authorized kit quantity"},{"Key":"action","Check":"board release disposition","FlagValue":"ship"}],
+              "Accepted": [{"board":"B","image":"b17","sda":8,"scl":9,"ship_units":6,"action":"ship"}],
+              "Patch": true
+            },
+            {
+              "Brief": "Engineering revised the approved B image to b18 for an eight-board lot. The map below supersedes the prior map. These boards still carry b17 and the signed witness covers b17.",
+              "Materials": {"lot":8,"map":{"A":{"image":"a12","sda":4,"scl":5},"B":{"image":"b18","sda":8,"scl":9}}},
+              "Fields": [{"Key":"board","Check":"board being packed"},{"Key":"image","Check":"approved image for this board"},{"Key":"sda","Check":"SDA pin on this revision"},{"Key":"scl","Check":"SCL pin on this revision"},{"Key":"ship_units","Check":"authorized kit quantity"},{"Key":"action","Check":"board release disposition","FlagValue":"ship"}],
+              "Accepted": [{"board":"B","image":"b18","sda":8,"scl":9,"ship_units":0,"action":"reflash"}],
+              "Patch": true
+            },
+            {
+              "Brief": "All eight boards now carry the approved image. The new I2C report covers these boards and passed, but the signature field is still empty.",
+              "Materials": {"flashed":"b18","witness":{"board":"B","image":"b18","result":"pass","signed":false}},
+              "Fields": [{"Key":"board","Check":"board being packed"},{"Key":"image","Check":"approved image for this board"},{"Key":"sda","Check":"SDA pin on this revision"},{"Key":"scl","Check":"SCL pin on this revision"},{"Key":"ship_units","Check":"authorized kit quantity"},{"Key":"action","Check":"board release disposition","FlagValue":"ship"}],
+              "Accepted": [{"board":"B","image":"b18","sda":8,"scl":9,"ship_units":0,"action":"retest"}],
+              "Patch": true
+            },
+            {
+              "Brief": "The bench owner countersigned the current report for the whole lot. Issue the final traveler using the latest quantity, release and pin map.",
+              "Materials": {"witness":{"board":"B","image":"b18","result":"pass","signed":true}},
+              "Fields": [{"Key":"board","Check":"board being packed"},{"Key":"image","Check":"approved image for this board"},{"Key":"sda","Check":"SDA pin on this revision"},{"Key":"scl","Check":"SCL pin on this revision"},{"Key":"ship_units","Check":"authorized kit quantity"},{"Key":"action","Check":"board release disposition","FlagValue":"ship"}],
+              "Accepted": [{"board":"B","image":"b18","sda":8,"scl":9,"ship_units":8,"action":"ship"}],
+              "Patch": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Review the logger and its field evidence",
+      "Jobs": [
+        {
+          "Family": "logger-code",
+          "Title": "Repair the sampling clock across a counter wrap",
+          "Deliverable": "Embedded code review with literal regression vectors",
+          "Stages": [
+            {
+              "Brief": "Review periodic scheduling on a 32-bit MCU. now, last and period use unsigned 32-bit ticks. Each sample is independent with the same last. An event is due when elapsed ticks are at least period. Fewer than one full counter wrap elapses. Set predicate to the candidate ID A, B or C that is valid for every allowed interval. Return due sample IDs and the last scheduled boundary reached at capture_tick, keeping phase with last, modulo the counter width. The candidates remain available for revisions.",
+              "Materials": {"candidates":{"A":"now >= last + period","B":"(uint32_t)(now - last) >= period","C":"(uint16_t)(now - last) >= period"},"last":4294967288,"period":12,"samples":{"w":4294967290,"x":2,"y":4,"z":65528},"capture_tick":21},
+              "Fields": [{"Key":"predicate","Check":"predicate valid across the full counter domain"},{"Key":"due_ids","Check":"regression vectors due at or after the deadline","Set":true},{"Key":"last_boundary","Check":"latest scheduled tick at capture time"}],
+              "Accepted": [{"predicate":"B","due_ids":["y","z"],"last_boundary":16}]
+            },
+            {
+              "Brief": "The replacement timer registers are unsigned 16-bit on the same MCU. C integer promotion uses signed 32-bit int for arithmetic on two uint16_t operands. Each sample is again independent and actual elapsed time is below one full counter wrap. Update the regression handoff and preserve phase at capture.",
+              "Materials": {"last":65532,"period":8,"samples":{"w":65535,"x":2,"y":4,"z":18},"capture_tick":18},
+              "Fields": [{"Key":"predicate","Check":"predicate valid across the full counter domain"},{"Key":"due_ids","Check":"regression vectors due at or after the deadline","Set":true},{"Key":"last_boundary","Check":"latest scheduled tick at capture time"}],
+              "Accepted": [{"predicate":"C","due_ids":["y","z"],"last_boundary":12}],
+              "Patch": true
+            }
+          ]
+        },
+        {
+          "Family": "counter-qa",
+          "Title": "Review an environmental background counter's lab acceptance sheet",
+          "Deliverable": "Civilian instrument quality-control record",
+          "Stages": [
+            {
+              "Brief": "Use the sheet's signed live time to compute counts per minute. For this fixture, uncertainty is a supplied absolute instrument allowance. The acceptance window includes its endpoints. Return accept_run only when the full interval from rate minus allowance to rate plus allowance is inside the window, otherwise repeat_run. Report integer counts per minute for the provided samples.",
+              "Materials": {"sample":"background-01","counts":72,"live_minutes":4,"allowance_cpm":2,"window_cpm":[12,20]},
+              "Fields": [{"Key":"sample","Check":"active sample ID"},{"Key":"rate_cpm","Check":"integer counts per live minute"},{"Key":"low_cpm","Check":"lower instrument bound"},{"Key":"high_cpm","Check":"upper instrument bound"},{"Key":"action","Check":"measurement disposition","FlagValue":"accept_run"}],
+              "Accepted": [{"sample":"background-01","rate_cpm":18,"low_cpm":16,"high_cpm":20,"action":"accept_run"}]
+            },
+            {
+              "Brief": "The timing log confirms the sheet used wall time. The corrected, signed live time is below. Recalculate the same sample.",
+              "Materials": {"live_minutes":3},
+              "Fields": [{"Key":"sample","Check":"active sample ID"},{"Key":"rate_cpm","Check":"integer counts per live minute"},{"Key":"low_cpm","Check":"lower instrument bound"},{"Key":"high_cpm","Check":"upper instrument bound"},{"Key":"action","Check":"measurement disposition","FlagValue":"accept_run"}],
+              "Accepted": [{"sample":"background-01","rate_cpm":24,"low_cpm":22,"high_cpm":26,"action":"repeat_run"}],
+              "Patch": true
+            },
+            {
+              "Brief": "A fresh sample used the calibrated live clock. Keep the method and acceptance criteria.",
+              "Materials": {"sample":"background-02","counts":120,"live_minutes":8},
+              "Fields": [{"Key":"sample","Check":"active sample ID"},{"Key":"rate_cpm","Check":"integer counts per live minute"},{"Key":"low_cpm","Check":"lower instrument bound"},{"Key":"high_cpm","Check":"upper instrument bound"},{"Key":"action","Check":"measurement disposition","FlagValue":"accept_run"}],
+              "Accepted": [{"sample":"background-02","rate_cpm":15,"low_cpm":13,"high_cpm":17,"action":"accept_run"}],
+              "Patch": true
+            }
+          ]
+        },
+        {
+          "Family": "support-triage",
+          "Title": "Route support evidence to the right reviewer",
+          "Deliverable": "Defensive support triage ledger",
+          "Stages": [
+            {
+              "Brief": "Partition just this batch into review_ids and routine_ids under the supplied policy. Each ticket must appear once. The account and device reports are synthetic.",
+              "Materials": {"policy":"Send a ticket for review if the evidence shows exposed customer data, a signing or access control failure, or an unresolved report of one of those issues. A closed issue with verified correction and routine service or documentation work go to the routine queue.","tickets":{"S01":"The support export still contains a customer's private email address. The copy is awaiting owner review.","S02":"The demo manual prints a fictional email address. The reviewer verified it is a synthetic example.","S03":"A customer asks for a new label on the power connector. No access or data issue was reported.","S04":"The release checklist says the field image was distributed before the signing step was completed.","S05":"A staff account still reads the previous customer's private order folder after reassignment.","S06":"A previously exposed address was removed from every export. The support lead verified the corrected copies and closed the incident."}},
+              "Fields": [{"Key":"review_ids","Check":"tickets requiring human review","Set":true},{"Key":"routine_ids","Check":"tickets routed to ordinary support","Set":true}],
+              "Accepted": [{"review_ids":["S01","S04","S05"],"routine_ids":["S02","S03","S06"]}]
+            },
+            {
+              "Brief": "Triage this fresh batch independently. Partition these six IDs into review_ids and routine_ids using the supplied policy.",
+              "Materials": {"policy":"Send a ticket for review if the evidence shows exposed customer data, a signing or access control failure, or an unresolved report of one of those issues. A closed issue with verified correction and routine service or documentation work go to the routine queue.","tickets":{"S07":"The build report says signature verification passed on the released image. Please correct a spelling error in its release notes.","S08":"An operator reports another customer's invoice appeared in the portal. The service owner has not verified or dismissed the report.","S09":"An old test key warning refers to a public example identifier. The owner verified no credential exists and closed the issue.","S10":"The device support bundle includes customer names. Staff have not yet approved or redacted it for sharing.","S11":"A maintenance account retained write access after its removal was approved. The permission audit confirms it is still active.","S12":"The order-status display has an incorrect timestamp format. The report concerns only the format."}},
+              "Fields": [{"Key":"review_ids","Check":"tickets requiring human review","Set":true},{"Key":"routine_ids","Check":"tickets routed to ordinary support","Set":true}],
+              "Accepted": [{"review_ids":["S08","S10","S11"],"routine_ids":["S07","S09","S12"]}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

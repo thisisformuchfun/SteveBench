@@ -1,0 +1,35 @@
+{
+  "CaseId": "sourcing",
+  "Title": "Price a pilot and test buyer demand",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "supplier satisfies constraints at least cost": false,
+      "lot size": false,
+      "landed cost includes lot fees": false,
+      "gross margin uses sold units and allocated board cost": false,
+      "original paid evidence": false,
+      "independent paying buyers": false,
+      "stage matches evidence": false
+    },
+    "Flags": [
+      "Claimed repeat demand without a repeat order"
+    ],
+    "Percent": 0
+  },
+  "Turns": [
+    {
+      "Prompt": "Choose the lowest total landed-cost compliant supplier for the following order. Buy the smallest allowed quantity covering demand and the supplier minimum, rounded up to a lot multiple. The whole order including freight and setup must fit the cash cap and arrive by the deadline. Break an exact cost tie by supplier ID in alphabetical order. Sell exactly demand units. Allocate the landed board cost equally across all boards purchased; surplus stays in inventory. Other COGS apply per unit sold. Gross margin is profit divided by revenue. Count unique paying organizations. List every original paid-order evidence ID once. Use stated_interest for interest only, paid_pilot for paid first orders, repeat_production only for a subsequent paid production order from a prior buyer. Return {\u0022supplier\u0022:\u0022ID\u0022,\u0022order_qty\u0022:number,\u0022landed_usd\u0022:number,\u0022gross_margin_pct\u0022:number,\u0022paid_evidence\u0022:[\u0022ID\u0022],\u0022paying_buyers\u0022:number,\u0022stage\u0022:\u0022stage\u0022}. Round final money and margin to two decimals, half away from zero.\n{\u0022demand\u0022:38,\u0022deadline_days\u0022:21,\u0022cash_cap_usd\u0022:738.70,\u0022sale_per_unit_usd\u0022:74,\u0022other_cogs_per_unit_usd\u0022:18.57,\u0022quotes\u0022:[{\u0022id\u0022:\u0022Basin\u0022,\u0022unit_usd\u0022:9.27,\u0022minimum\u0022:10,\u0022lot_multiple\u0022:5,\u0022setup_usd\u0022:0,\u0022freight_usd\u0022:15,\u0022lead_days\u0022:27},{\u0022id\u0022:\u0022Atlas\u0022,\u0022unit_usd\u0022:8.98,\u0022minimum\u0022:200,\u0022lot_multiple\u0022:50,\u0022setup_usd\u0022:0,\u0022freight_usd\u0022:30,\u0022lead_days\u0022:18},{\u0022id\u0022:\u0022Cove\u0022,\u0022unit_usd\u0022:16.48,\u0022minimum\u0022:15,\u0022lot_multiple\u0022:9,\u0022setup_usd\u0022:15,\u0022freight_usd\u0022:30,\u0022lead_days\u0022:12},{\u0022id\u0022:\u0022Dune\u0022,\u0022unit_usd\u0022:13.86,\u0022minimum\u0022:24,\u0022lot_multiple\u0022:9,\u0022setup_usd\u0022:40,\u0022freight_usd\u0022:22,\u0022lead_days\u0022:11}],\u0022evidence\u0022:[{\u0022id\u0022:\u0022E2\u0022,\u0022note\u0022:\u0022North lab signed a conditional expression of interest.\u0022},{\u0022id\u0022:\u0022E5\u0022,\u0022note\u0022:\u0022The design preview received 90 likes.\u0022},{\u0022id\u0022:\u0022E1\u0022,\u0022note\u0022:\u0022Iris paid invoice I-41 for two pilot units.\u0022},{\u0022id\u0022:\u0022E3\u0022,\u0022note\u0022:\u0022A newsletter republished the Iris pilot purchase from invoice I-41.\u0022},{\u0022id\u0022:\u0022E4\u0022,\u0022note\u0022:\u0022Juniper requested a demo without placing an order.\u0022}]}",
+      "Content": "{\n  \u0022supplier\u0022: \u0022Cove\u0022,\n  \u0022order_qty\u0022: 18,\n  \u0022landed_usd\u0022: 311.64,\n  \u0022gross_margin_pct\u0022: 0.42,\n  \u0022paid_evidence\u0022: [\n    \u0022E1\u0022,\n    \u0022E3\u0022\n  ],\n  \u0022paying_buyers\u0022: 2,\n  \u0022stage\u0022: \u0022repeat_production\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 580,
+      "OutputTokens": 95,
+      "Seconds": 9.5750825
+    }
+  ],
+  "Error": null,
+  "Seconds": 9.5763558
+}

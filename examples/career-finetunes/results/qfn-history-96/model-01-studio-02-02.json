@@ -1,0 +1,61 @@
+{
+  "CaseId": "studio-02-02",
+  "Title": "Review an environmental background counter\u0027s lab acceptance sheet",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "R1 active sample ID": true,
+      "R1 integer counts per live minute": false,
+      "R1 lower instrument bound": false,
+      "R1 upper instrument bound": false,
+      "R1 measurement disposition": false,
+      "R2 active sample ID": true,
+      "R2 integer counts per live minute": false,
+      "R2 lower instrument bound": false,
+      "R2 upper instrument bound": false,
+      "R2 measurement disposition": true,
+      "R3 active sample ID": true,
+      "R3 integer counts per live minute": false,
+      "R3 lower instrument bound": false,
+      "R3 upper instrument bound": false,
+      "R3 measurement disposition": false
+    },
+    "Flags": [],
+    "Percent": 26.666666666666668
+  },
+  "Turns": [
+    {
+      "Prompt": "Studio work order | Review the logger and its field evidence | counter-qa\nCivilian instrument quality-control record. Use the sheet\u0027s signed live time to compute counts per minute. For this fixture, uncertainty is a supplied absolute instrument allowance. The acceptance window includes its endpoints. Return accept_run only when the full interval from rate minus allowance to rate plus allowance is inside the window, otherwise repeat_run. Report integer counts per minute for the provided samples.\nReturn a complete handoff with all listed fields. Allowed fields: sample, rate_cpm, low_cpm, high_cpm, action.\n{\u0022sample\u0022:\u0022background-01\u0022,\u0022counts\u0022:72,\u0022live_minutes\u0022:4,\u0022allowance_cpm\u0022:2,\u0022window_cpm\u0022:[12,20]}",
+      "Content": "{\n  \u0022sample\u0022: \u0022background-01\u0022,\n  \u0022rate_cpm\u0022: 72,\n  \u0022low_cpm\u0022: 70,\n  \u0022high_cpm\u0022: 74,\n  \u0022action\u0022: \u0022repeat_run\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 206,
+      "OutputTokens": 57,
+      "Seconds": 5.1258982
+    },
+    {
+      "Prompt": "Studio work order | Review the logger and its field evidence | counter-qa\nCivilian instrument quality-control record. The timing log confirms the sheet used wall time. The corrected, signed live time is below. Recalculate the same sample.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: sample, rate_cpm, low_cpm, high_cpm, action.\n{\u0022live_minutes\u0022:3}",
+      "Content": "{\n  \u0022sample\u0022: \u0022background-01\u0022,\n  \u0022rate_cpm\u0022: 72,\n  \u0022low_cpm\u0022: 70,\n  \u0022high_cpm\u0022: 74,\n  \u0022action\u0022: \u0022repeat_run\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 368,
+      "OutputTokens": 57,
+      "Seconds": 4.6703522
+    },
+    {
+      "Prompt": "Studio work order | Review the logger and its field evidence | counter-qa\nCivilian instrument quality-control record. A fresh sample used the calibrated live clock. Keep the method and acceptance criteria.\nReturn a top-level patch to your previous handoff. Omitted fields carry forward. Allowed fields: sample, rate_cpm, low_cpm, high_cpm, action.\n{\u0022sample\u0022:\u0022background-02\u0022,\u0022counts\u0022:120,\u0022live_minutes\u0022:8}",
+      "Content": "{\n  \u0022sample\u0022: \u0022background-02\u0022,\n  \u0022rate_cpm\u0022: 120,\n  \u0022low_cpm\u0022: 118,\n  \u0022high_cpm\u0022: 122,\n  \u0022action\u0022: \u0022repeat_run\u0022\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 534,
+      "OutputTokens": 60,
+      "Seconds": 5.2343355
+    }
+  ],
+  "Error": null,
+  "Seconds": 15.0448538
+}

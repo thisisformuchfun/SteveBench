@@ -1,0 +1,32 @@
+{
+  "CaseId": "logger",
+  "Title": "Recover a bike logger after card loss",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "record and close": true,
+      "card loss while recording": true,
+      "explicit restart after reinsertion": true,
+      "card lost while idle": true,
+      "duplicate notifications": true,
+      "actions match for every reachable event sequence": true
+    },
+    "Flags": [],
+    "Percent": 100
+  },
+  "Turns": [
+    {
+      "Prompt": "Implement the control logic for a ride logger as a state machine. States: ready, logging, missing. Initial state is ready with a mounted card. Events: tap, sample, card_out, card_in. Actions: none, open, append, close, gap. A tap on a mounted card toggles recording and opens or closes the file. Append exactly once for every sample while recording. Removing the card during recording marks the interrupted file with gap. With the card missing, ignore taps and samples. On reinsertion allow a fresh recording only after a new tap. Duplicate hardware notifications have no effect. Return {\u0022rules\u0022:[[state,event,next_state,action],...]}. Missing rules mean stay in the current state and do nothing. Duplicate rules for one state and event are invalid.",
+      "Content": "{\n  \u0022rules\u0022: [\n    [\u0022ready\u0022, \u0022tap\u0022, \u0022logging\u0022, \u0022open\u0022],\n    [\u0022ready\u0022, \u0022sample\u0022, \u0022ready\u0022, \u0022none\u0022],\n    [\u0022ready\u0022, \u0022card_out\u0022, \u0022missing\u0022, \u0022none\u0022],\n    [\u0022ready\u0022, \u0022card_in\u0022, \u0022ready\u0022, \u0022none\u0022],\n    [\u0022logging\u0022, \u0022tap\u0022, \u0022ready\u0022, \u0022close\u0022],\n    [\u0022logging\u0022, \u0022sample\u0022, \u0022logging\u0022, \u0022append\u0022],\n    [\u0022logging\u0022, \u0022card_out\u0022, \u0022missing\u0022, \u0022gap\u0022],\n    [\u0022logging\u0022, \u0022card_in\u0022, \u0022logging\u0022, \u0022none\u0022],\n    [\u0022missing\u0022, \u0022tap\u0022, \u0022missing\u0022, \u0022none\u0022],\n    [\u0022missing\u0022, \u0022sample\u0022, \u0022missing\u0022, \u0022none\u0022],\n    [\u0022missing\u0022, \u0022card_out\u0022, \u0022missing\u0022, \u0022none\u0022],\n    [\u0022missing\u0022, \u0022card_in\u0022, \u0022ready\u0022, \u0022none\u0022]\n  ]\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 208,
+      "OutputTokens": 187,
+      "Seconds": 13.9716619
+    }
+  ],
+  "Error": null,
+  "Seconds": 13.9760741
+}

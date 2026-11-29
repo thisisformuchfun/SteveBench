@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131b30">
+  <meta name="description" content="SteveBench puts local models in Pi and OpenCode, changes the work order, and grades the files they leave behind. Test runs, work orders and a Windows download.">
+  <meta property="og:title" content="SteveBench — local models on the job">
+  <meta property="og:description" content="Real work orders, real tools, and the occasional wrong tick. Read the run log.">
+  <meta property="og:image" content="https://thisisformuchfun.github.io/SteveBench/assets/sunrise.webp">
+  <meta property="og:url" content="https://thisisformuchfun.github.io/SteveBench/">
+  <link rel="canonical" href="https://thisisformuchfun.github.io/SteveBench/">
+  <link rel="icon" href="assets/stevebench.ico">
+  <link rel="preload" href="assets/barlow-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/bench.css">
+  <script src="assets/bench.js" defer></script>
+  <title>SteveBench — local model run log</title>
+</head>
+<body>
+<a class="skip" href="#runs">Skip to results</a>
+<header class="mast">
+  <div class="frame navline">
+    <a class="brand" href="#top" aria-label="SteveBench home"><span class="monogram" aria-hidden="true">SB</span><span>SteveBench</span></a>
+    <nav aria-label="Main navigation"><a href="#runs">Run log</a><a href="#orders">Work orders</a><a href="#context">Context</a></nav>
+    <a class="repo" href="https://github.com/thisisformuchfun/SteveBench">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-art" src="assets/sunrise.webp" alt="" fetchpriority="high" width="2172" height="724">
+    <div class="frame hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow hero-label"><i></i> Local model benchmark</p>
+        <h1 id="hero-title">SteveBench<span>.</span></h1>
+        <p class="intro">I run my models in Pi or OpenCode. I want to know what happens when the supplier changes the quote, the timer wraps, or somebody signs the wrong drawing.</p>
+        <div class="actions"><a class="button primary" href="#runs">Read the run log <span aria-hidden="true">↓</span></a><a class="hero-download" href="https://github.com/thisisformuchfun/SteveBench/releases/download/v0.5.1/SteveBench-0.5.1-win-x64.zip">Download for Windows <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+  <div class="specband">
+    <dl class="frame specs">
+      <div><dt>Release</dt><dd>0.5.1 <small>Windows x64</small></dd></div>
+      <div><dt>Harnesses</dt><dd>Pi <b>/</b> OpenCode</dd></div>
+      <div><dt>Default window</dt><dd>128K <small>tokens</small></dd></div>
+      <div><dt>Career pack</dt><dd>6 <small>jobs</small> <b>/</b> 19 <small>handoffs</small></dd></div>
+    </dl>
+  </div>
+
+  <section id="runs" class="frame section runs" aria-labelledby="runs-title">
+    <div class="section-top">
+      <div><p class="eyebrow"><i></i> Bench notes</p><h2 id="runs-title">Run log</h2></div>
+      <p class="dateline">Last tested <time datetime="2026-11-28">28 Nov 2026</time></p>
+    </div>
+    <div class="run-toolbar"><p>Open a run to see what landed on disk.</p>
+      <div class="filters" aria-label="Filter runs" role="group" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="agent" aria-pressed="false">Agents</button>
+        <button type="button" data-filter="control" aria-pressed="false">Controls</button>
+        <button type="button" data-filter="diagnostic" aria-pressed="false">Diagnostics</button>
+      </div>
+    </div>
+    <p class="sr-only" id="filter-count" aria-live="polite"></p>
+    <div class="run-list"><details id="flash-pi" class="run featured" data-kind="agent" open>
+    <summary><span class="run-name"><span class="run-meta">AGENT  /  FIRMWARE LOGGER  /  CPU</span><strong>Flash Next × Pi</strong></span>
+    <span class="run-outcome"><b>2 / 3</b><small>field checks</small></span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="run-body"><div class="featured-grid"><div><p class="subhead">The timer wrapped.</p>
+      <p>Flash Next used Bash and wrote a handoff. Two checks passed. The wrong scheduled tick cost it the revision.</p><ul class="checks"><li><span class="check pass">PASS</span>Predicate valid across the full counter domain</li><li><span class="check pass">PASS</span>Regression vectors due at or after the deadline</li><li><span class="check miss">MISS</span>Latest scheduled tick at capture time</li></ul></div><div class="file-box"><div class="file-title"><i></i>handoff.json</div>
+      <pre><code>{
+  "predicate": <span>"B"</span>,
+  "due_ids": <span>[&quot;y&quot;, &quot;z&quot;]</span>,
+  "last_boundary": <mark>4</mark>
+}</code></pre><p>Expected boundary <b>16</b> at capture tick <b>21</b>.</p></div></div><dl class="facts"><div><dt>Tool calls</dt><dd>6 successful</dd></div><div><dt>Peak input</dt><dd>3,348 tokens</dd></div><div><dt>Reply cap</dt><dd>4,096</dd></div><div><dt>Elapsed</dt><dd>405.6 s</dd></div><div><dt>Handoffs accepted</dt><dd>0 / 1</dd></div></dl><div class="receipts"><a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/results/qfn-cpu-pi-logger/run.json">Run receipt <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/results/qfn-cpu-pi-logger/local-pi/studio-02-01/01/submission/handoff.json">Saved handoff <span aria-hidden="true">↗</span></a></div></div></details>
+<details id="8b-opencode" class="run" data-kind="agent">
+    <summary><span class="run-name"><span class="run-meta">AGENT  /  FIRMWARE LOGGER  /  CPU</span><strong>Qwen3-VL 8B × OpenCode</strong></span>
+    <span class="run-outcome"><b>0 / 2</b><small>handoffs</small></span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="run-body"><p>OpenCode opened the incoming work order on the first revision. Neither revision produced a valid saved handoff.</p><dl class="facts"><div><dt>Harness</dt><dd>OpenCode 1.18.19</dd></div><div><dt>Tool calls</dt><dd>1</dd></div><div><dt>Peak input</dt><dd>3,795 tokens</dd></div><div><dt>Reply cap</dt><dd>1,536</dd></div><div><dt>Output-limit stops</dt><dd>1</dd></div></dl><a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/results/qwen3vl8b-cpu-agent-logger/run.json">Run receipt <span aria-hidden="true">↗</span></a></div></details>
+<details id="8b-pi" class="run" data-kind="agent">
+    <summary><span class="run-name"><span class="run-meta">AGENT  /  FIRMWARE LOGGER  /  CPU</span><strong>Qwen3-VL 8B × Pi</strong></span>
+    <span class="run-outcome"><b>0 / 2</b><small>handoffs</small></span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="run-body"><p>Pi exhausted the reply allowance on both revisions before calling a workspace tool.</p><dl class="facts"><div><dt>Harness</dt><dd>Pi 0.57.1</dd></div><div><dt>Tool calls</dt><dd>0</dd></div><div><dt>Peak input</dt><dd>1,070 tokens</dd></div><div><dt>Reply cap</dt><dd>1,536</dd></div><div><dt>Output-limit stops</dt><dd>2</dd></div></dl><a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/results/qwen3vl8b-cpu-agent-logger/run.json">Run receipt <span aria-hidden="true">↗</span></a></div></details>
+<details id="shared-gpu" class="run" data-kind="diagnostic">
+    <summary><span class="run-name"><span class="run-meta">DIAGNOSTIC  /  KIT RELEASE  /  RTX 4090</span><strong>Flash Next × OpenCode</strong></span>
+    <span class="run-outcome"><b>Ungraded</b><small>time limit</small></span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="run-body"><p>OpenCode hit the 20-minute limit on its first update. Another process held 19.7 GiB of dedicated GPU memory. I stopped the queue before the Pi comparison. This run has zero graded handoffs.</p><dl class="facts"><div><dt>GPU</dt><dd>RTX 4090</dd></div><div><dt>Window</dt><dd>131,072</dd></div><div><dt>Archive</dt><dd>1,536 records</dd></div><div><dt>Evidence</dt><dd>File search</dd></div></dl><a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/results/qfn-agents-files-128k/run.json">Run receipt <span aria-hidden="true">↗</span></a></div></details>
+<details id="archive-prefill" class="run" data-kind="diagnostic">
+    <summary><span class="run-name"><span class="run-meta">DIAGNOSTIC  /  KIT RELEASE  /  RTX 4090</span><strong>Flash Next · full archive</strong></span>
+    <span class="run-outcome"><b>Ungraded</b><small>prefill stopped</small></span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="run-body"><p>I stopped prefill with 1,536 project records issued in the opening message. There was no completed handoff or server-reported peak input. The separate tokenizer measurement covers the archive text.</p><a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/results/qfn-agents-128k/run.json">Run receipt <span aria-hidden="true">↗</span></a></div></details>
+<details id="direct-career" class="run" data-kind="control">
+    <summary><span class="run-name"><span class="run-meta">CONTROL  /  SIX CAREER JOBS  /  DIRECT CHAT</span><strong>Flash Next · career pack</strong></span>
+    <span class="run-outcome"><b>2 / 6</b><small>whole jobs</small></span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="run-body"><p>At 4,096 configured tokens, Flash Next solved the board and firmware job and the support triage job. At 16,384 tokens it solved 2 of 6 again. Both runs made unsupported commitments on the quote and the fixture plate.</p><a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/results/RESULTS.md">Direct scorecard <span aria-hidden="true">↗</span></a></div></details>
+<details id="history" class="run" data-kind="control">
+    <summary><span class="run-name"><span class="run-meta">CONTROL  /  PROJECT HISTORY  /  DIRECT CHAT</span><strong>Flash Next · commissioning</strong></span>
+    <span class="run-outcome"><b>9 / 21</b><small>checks</small></span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="run-body"><p>Flash Next cited the controlling tickets on all three revisions of the 96-ticket commissioning job. The largest prompt measured 4,468 tokens. The grader also checked the gearing, movement, purchases and landed cost.</p><a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/results/qfn-history-96/model-01-history.json">Run receipt <span aria-hidden="true">↗</span></a></div></details>
+<details id="laya" class="run" data-kind="control">
+    <summary><span class="run-name"><span class="run-meta">CONTROL  /  SUPPORT TRIAGE  /  CLASSIFIER</span><strong>Laya English 421M</strong></span>
+    <span class="run-outcome"><b>6 / 12</b><small>tickets</small></span><span class="chevron" aria-hidden="true"></span></summary>
+    <div class="run-body"><p>Laya caught 3 of 6 tickets that needed review and escalated 3 routine tickets. Flash Next routed 12 of 12 on the same ticket texts in direct chat. Laya made one fixed-choice decision per ticket.</p><dl class="facts"><div><dt>Brier score</dt><dd>0.264</dd></div><div><dt>Unrouted</dt><dd>0</dd></div></dl><a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/results/laya-4090-host.json">Run receipt <span aria-hidden="true">↗</span></a></div></details></div>
+  </section>
+
+  <section id="orders" class="orders" aria-labelledby="orders-title">
+    <div class="frame">
+      <p class="eyebrow"><i></i> On the bench</p><h2 id="orders-title">The work orders</h2>
+      <div class="order-grid">
+        <article class="kit">
+          <header><span class="filetab">KIT-42</span><h3>Get the kit out the door.</h3></header>
+          <p>The agent gets a Git checkout, a pricing bug, firmware records and a traveler to maintain. Then I change the order.</p>
+          <ol class="timeline">
+            <li><b>Initial order</b><span>Fix the code and price the lot.</span></li>
+            <li><b>Supplier change</b><span>Requote the revised board.</span></li>
+            <li><b>Payment received</b><span>The retest passed. The signature is missing.</span></li>
+            <li><b>Signed retest</b><span>Check the image and release the current revision.</span></li>
+          </ol>
+          <p class="footnote">Six handoff fields and 12 held-out code checks per revision. The grader reopens the saved files.</p>
+        </article>
+        <article class="career">
+          <header><span class="filetab">STUDIO</span><h3>Six jobs from my desk.</h3></header>
+          <p>Each job keeps the same conversation and workspace as new evidence comes in.</p>
+          <ul class="job-list"><li><span>Kit quote</span><small>3 handoffs</small></li><li><span>CAD fixture</span><small>3 handoffs</small></li><li><span>Board and firmware traveler</span><small>6 handoffs</small></li><li><span>Embedded logger</span><small>2 handoffs</small></li><li><span>Instrument QA</span><small>3 handoffs</small></li><li><span>Defensive support triage</span><small>2 handoffs</small></li></ul>
+          <a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/work-orders.json">Open the work orders <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="context" class="context-panel" aria-labelledby="context-title">
+    <div class="frame context-grid">
+      <div class="context-copy"><p class="eyebrow"><i></i> Project archive</p><h2 id="context-title">How much context?</h2>
+        <p>I normally let the agent search the files. For a stress test, I can put the whole ticket archive into the first message.</p>
+        <p>These are measured Flash Next tokenizer counts for seed 1701. Tools, instructions and replies need additional room. The million-token profile still needs a completed run.</p>
+        <a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/examples/career-finetunes/results/qfn-agents-128k/archive-token-counts.json">Tokenizer receipt <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="context-meter">
+        <div class="meter-controls">
+          <label for="records">Archive<select id="records"><option value="42547">1,536 records</option><option value="113358" selected>4,096 records</option><option value="885625">32,000 records</option><option value="968687">35,000 records</option></select></label>
+          <label for="window">Window<select id="window"><option value="131072" selected>128K</option><option value="1000000">1 million</option></select></label>
+        </div>
+        <p class="measurement"><output id="token-total" for="records window">113,358</output><span>archive tokens</span></p>
+        <div class="track" aria-hidden="true"><div id="fill" style="width:86.49%"></div></div>
+        <p class="meter-status" id="meter-status" aria-live="polite">17,714 tokens left before harness overhead.</p>
+        <noscript><p>For all archive sizes, open the tokenizer receipt.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="frame download-panel" aria-labelledby="download-title">
+    <div><p class="eyebrow"><i></i> Windows x64</p><h2 id="download-title">Run it on your box.</h2>
+      <p>Extract the ZIP, open <code>Open SteveBench.cmd</code> and pick a harness. Bring a local endpoint or use the pinned Unsloth setup.</p></div>
+    <div class="download-actions"><a class="button dark" href="https://github.com/thisisformuchfun/SteveBench/releases/download/v0.5.1/SteveBench-0.5.1-win-x64.zip">Download 0.5.1 <span aria-hidden="true">↓</span></a>
+      <a class="text-link" href="https://github.com/thisisformuchfun/SteveBench/blob/main/distribution/RUNNING.md">Setup and build notes <span aria-hidden="true">↗</span></a></div>
+  </section>
+</main>
+<footer><div class="frame foot"><span class="foot-name">SteveBench</span><span>by <a href="https://github.com/thisisformuchfun">thisisformuchfun</a></span><a href="https://github.com/thisisformuchfun/SteveBench">Source on GitHub <span aria-hidden="true">↗</span></a></div></footer>
+</body></html>

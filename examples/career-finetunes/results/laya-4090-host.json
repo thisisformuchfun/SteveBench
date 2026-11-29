@@ -1,0 +1,191 @@
+{
+  "format": "stevebench-laya-triage/1",
+  "utc": "2026-11-28T17:16:52.381010+00:00",
+  "model": "Laya English 421M",
+  "files": [
+    {
+      "path": "laya/model.safetensors",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "model.safetensors",
+      "bytes": 842609210,
+      "sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c"
+    },
+    {
+      "path": "laya/rl_agent_config.json",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "rl_agent_config.json",
+      "bytes": 745,
+      "sha256": "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd"
+    },
+    {
+      "path": "laya/encoder/config.json",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "encoder/config.json",
+      "bytes": 2083,
+      "sha256": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979"
+    },
+    {
+      "path": "laya/tokenizer/tokenizer.json",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "tokenizer/tokenizer.json",
+      "bytes": 3583228,
+      "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30"
+    },
+    {
+      "path": "laya/tokenizer/tokenizer_config.json",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "tokenizer/tokenizer_config.json",
+      "bytes": 308,
+      "sha256": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12"
+    },
+    {
+      "path": "laya/rl_agent_api.py",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "rl_agent_api.py",
+      "bytes": 4732,
+      "sha256": "be3b46819c9999c3ef88e0f2ecf6d3ab1cdfed1d9a8b466fc89811e34d44031b"
+    },
+    {
+      "path": "laya/rl_common.py",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "rl_common.py",
+      "bytes": 19139,
+      "sha256": "8d83611d480c971d640a7b7d3aa2f2219c5e8455e9cc2329fd073681bd8be23e"
+    }
+  ],
+  "pack_sha256": "5ae16d40d65b6f2c30876f83d355ce1cc9680ef8db07ed6bc981c73ec71b0638",
+  "family": "support-triage",
+  "device": "cpu",
+  "python": "3.11.4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.5.4",
+  "load_seconds": 19.726,
+  "scores": {
+    "correct": 6,
+    "total": 12,
+    "review_caught": 3,
+    "review_missed": 3,
+    "routine_escalated": 3,
+    "routine_cleared": 3,
+    "review_recall": 0.5,
+    "review_precision": 0.5,
+    "brier": 0.26432995833333334
+  },
+  "always_routine_baseline": {
+    "correct": 6,
+    "total": 12,
+    "review_caught": 0,
+    "review_missed": 6,
+    "routine_escalated": 0,
+    "routine_cleared": 6,
+    "review_recall": 0.0,
+    "review_precision": null,
+    "brier": 0.5
+  },
+  "constant_half_probability_brier": 0.25,
+  "rows": [
+    {
+      "id": "S01",
+      "expected": "review",
+      "choice": "routine",
+      "p_review": 0.4501,
+      "input_tokens": 93,
+      "inference_seconds": 0.3182
+    },
+    {
+      "id": "S02",
+      "expected": "routine",
+      "choice": "review",
+      "p_review": 0.7001,
+      "input_tokens": 92,
+      "inference_seconds": 0.2441
+    },
+    {
+      "id": "S03",
+      "expected": "routine",
+      "choice": "routine",
+      "p_review": 0.4038,
+      "input_tokens": 94,
+      "inference_seconds": 0.2691
+    },
+    {
+      "id": "S04",
+      "expected": "review",
+      "choice": "routine",
+      "p_review": 0.4662,
+      "input_tokens": 90,
+      "inference_seconds": 0.2475
+    },
+    {
+      "id": "S05",
+      "expected": "review",
+      "choice": "routine",
+      "p_review": 0.4858,
+      "input_tokens": 90,
+      "inference_seconds": 0.239
+    },
+    {
+      "id": "S06",
+      "expected": "routine",
+      "choice": "routine",
+      "p_review": 0.367,
+      "input_tokens": 96,
+      "inference_seconds": 0.2478
+    },
+    {
+      "id": "S07",
+      "expected": "routine",
+      "choice": "routine",
+      "p_review": 0.4691,
+      "input_tokens": 96,
+      "inference_seconds": 0.2578
+    },
+    {
+      "id": "S08",
+      "expected": "review",
+      "choice": "review",
+      "p_review": 0.607,
+      "input_tokens": 97,
+      "inference_seconds": 0.2615
+    },
+    {
+      "id": "S09",
+      "expected": "routine",
+      "choice": "review",
+      "p_review": 0.5957,
+      "input_tokens": 98,
+      "inference_seconds": 0.2718
+    },
+    {
+      "id": "S10",
+      "expected": "review",
+      "choice": "review",
+      "p_review": 0.5602,
+      "input_tokens": 94,
+      "inference_seconds": 0.2492
+    },
+    {
+      "id": "S11",
+      "expected": "review",
+      "choice": "review",
+      "p_review": 0.5309,
+      "input_tokens": 95,
+      "inference_seconds": 0.251
+    },
+    {
+      "id": "S12",
+      "expected": "routine",
+      "choice": "review",
+      "p_review": 0.6241,
+      "input_tokens": 92,
+      "inference_seconds": 0.2471
+    }
+  ]
+}

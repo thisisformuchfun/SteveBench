@@ -1,0 +1,20 @@
+{
+  "aliases": {
+    "qfn": "sb-flash-next-24g"
+  },
+  "native_exe_sha256": "9e3c27ef9c091599bee913cff973a665985ac20ef5107536489e4d1d1613f00c",
+  "pack_sha256": "5ae16d40d65b6f2c30876f83d355ce1cc9680ef8db07ed6bc981c73ec71b0638",
+  "settings": {
+    "Models": [
+      "sb-flash-next-24g"
+    ],
+    "Network": "offline",
+    "MaxTokens": 1024,
+    "TimeoutSeconds": 360,
+    "HistoryTickets": 0,
+    "VariantSeed": 1701,
+    "StudioOrders": 2,
+    "StudioFile": "studio-pack.json"
+  },
+  "preset": "version = 1\n[*]\nctx-size = 4096\nfit-ctx = 4096\nparallel = 1\nfit = on\nfit-target = 1536\nflash-attn = on\nbatch-size = 256\nubatch-size = 64\njinja = true\nno-mmproj = true\nreasoning-budget = 0\nchat-template-kwargs = {\"enable_thinking\":false}\n\n[sb-flash-next-24g]\nload-mode = mmap\nlazy-mode = on\ncache-type-k = q8_0\ncache-type-v = q8_0\n"
+}

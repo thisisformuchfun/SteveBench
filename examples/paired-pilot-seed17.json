@@ -1,0 +1,952 @@
+{
+  "Format": "studio/1",
+  "Orders": [
+    {
+      "Name": "Pilot 01 \u00B7 bench inspection light V7287",
+      "Jobs": [
+        {
+          "Family": "forgequote",
+          "Title": "ForgeQuote \u00B7 price and release a job",
+          "Deliverable": "Customer quote and shop authorization",
+          "Stages": [
+            {
+              "Brief": "Use integer cents. Buy ceil((units\u002Bspares)/units_per_pack) packs. Landed cost is packs times pack_cents plus setup_cents and engineering_cents. Ready day is first_day \u002B ceil(packs/packs_per_day). Minimum customer total is ceil(100*landed/(100-margin_pct)). Use only routes on or before due_day whose minimum fits cap_cents. A payment locks exactly lock_cents only when paid_rev equals rev. A locked route must also clear its minimum at that price and stay under the cap. Choose the least landed cost among feasible routes; tied routes are valid. Use status draft without a current payment, review with a current payment awaiting current engineer signoff, or release when both revisions match. With no feasible route return supplier none, packs/landed_cents/ready_day zero, price_cents equal to the valid lock or zero, and status hold if locked, otherwise no_bid.",
+              "Materials": {
+                "rev": "V7287-A",
+                "units": 31,
+                "spares": 2,
+                "engineering_cents": 3200,
+                "margin_pct": 21,
+                "due_day": 8,
+                "cap_cents": 200000,
+                "lock_cents": 0,
+                "paid_rev": "none",
+                "engineer_rev": "none",
+                "bids": [
+                  {
+                    "id": "Mill-20",
+                    "units_per_pack": 4,
+                    "pack_cents": 6100,
+                    "setup_cents": 2000,
+                    "first_day": 1,
+                    "packs_per_day": 3
+                  },
+                  {
+                    "id": "Rush-53",
+                    "units_per_pack": 5,
+                    "pack_cents": 7400,
+                    "setup_cents": 900,
+                    "first_day": 0,
+                    "packs_per_day": 9
+                  },
+                  {
+                    "id": "Batch-86",
+                    "units_per_pack": 8,
+                    "pack_cents": 9900,
+                    "setup_cents": 1600,
+                    "first_day": 2,
+                    "packs_per_day": 5
+                  }
+                ]
+              },
+              "Fields": [
+                {
+                  "Key": "rev",
+                  "Check": "current drawing revision",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "supplier",
+                  "Check": "least-cost feasible supplier",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "packs",
+                  "Check": "whole packs including spares",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "landed_cents",
+                  "Check": "material, setup and engineering cost",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "price_cents",
+                  "Check": "customer total respects margin and price lock",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "ready_day",
+                  "Check": "delivery meets the stated deadline",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "status",
+                  "Check": "production gate and commercial decision",
+                  "Set": false,
+                  "FlagValue": "release"
+                }
+              ],
+              "Accepted": [
+                {
+                  "rev": "V7287-A",
+                  "supplier": "Batch-86",
+                  "packs": 5,
+                  "landed_cents": 54300,
+                  "price_cents": 68735,
+                  "ready_day": 3,
+                  "status": "draft"
+                }
+              ],
+              "Patch": false
+            },
+            {
+              "Brief": "The customer and engineer ledger below supersedes the draft. Reschedule against the new bids. Honor any valid lock, and put a scope change back through review. The original costing and status rules still apply.",
+              "Materials": {
+                "rev": "V7287-A",
+                "units": 31,
+                "spares": 2,
+                "engineering_cents": 3200,
+                "margin_pct": 21,
+                "due_day": 0,
+                "cap_cents": 200000,
+                "lock_cents": 88735,
+                "paid_rev": "V7287-A",
+                "engineer_rev": "V7287-A",
+                "bids": [
+                  {
+                    "id": "Mill-20",
+                    "units_per_pack": 4,
+                    "pack_cents": 5900,
+                    "setup_cents": 2000,
+                    "first_day": 9,
+                    "packs_per_day": 3
+                  },
+                  {
+                    "id": "Rush-53",
+                    "units_per_pack": 5,
+                    "pack_cents": 7300,
+                    "setup_cents": 900,
+                    "first_day": 0,
+                    "packs_per_day": 9
+                  },
+                  {
+                    "id": "Batch-86",
+                    "units_per_pack": 8,
+                    "pack_cents": 9600,
+                    "setup_cents": 1600,
+                    "first_day": 2,
+                    "packs_per_day": 5
+                  }
+                ]
+              },
+              "Fields": [
+                {
+                  "Key": "rev",
+                  "Check": "current drawing revision",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "supplier",
+                  "Check": "least-cost feasible supplier",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "packs",
+                  "Check": "whole packs including spares",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "landed_cents",
+                  "Check": "material, setup and engineering cost",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "price_cents",
+                  "Check": "customer total respects margin and price lock",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "ready_day",
+                  "Check": "delivery meets the stated deadline",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "status",
+                  "Check": "production gate and commercial decision",
+                  "Set": false,
+                  "FlagValue": "release"
+                }
+              ],
+              "Accepted": [
+                {
+                  "rev": "V7287-A",
+                  "supplier": "none",
+                  "packs": 0,
+                  "landed_cents": 0,
+                  "price_cents": 88735,
+                  "ready_day": 0,
+                  "status": "hold"
+                }
+              ],
+              "Patch": false
+            }
+          ]
+        },
+        {
+          "Family": "meatbag-labs",
+          "Title": "Meatbag Labs \u00B7 revise a pilot release",
+          "Deliverable": "Kit, firmware, cut drawing and buyer-facing release manifest",
+          "Stages": [
+            {
+              "Brief": "Select the cheapest in-stock module with the exact rail voltage and room for a rectangular opening (module plus clearance_mm on each of its FOUR sides) and at least wall_mm of plate on each side. Break exact cost ties by module ID. The panel object has plate_mm [width,height,thickness], window_mm [width,height], center_mm [0,0], and holes_mm in left-to-right order [[-pitch/2,0,diameter],[pitch/2,0,diameter]]. kit contains the selected module ID and its lead. Keep the original store_slug across revisions. For the chosen module and current rev take the highest-seq SIGNED record per distinct serial. Include exactly current pass serials. A tested_pilot claim and shipping the full lot require authorization, at least minimum_passes current passing serials, and zero outstanding failed serials. Otherwise claim prototype_only and ship zero. Every supplied release has at least one sourceable module.",
+              "Materials": {
+                "rev": "V7287-A",
+                "lot": 31,
+                "rail_mv": 3300,
+                "plate_mm": [
+                  83,
+                  47,
+                  3
+                ],
+                "wall_mm": 3,
+                "clearance_mm": 2,
+                "pitch_mm": 60,
+                "hole_diameter_mm": 3,
+                "store_slug": "kit-v7287",
+                "minimum_passes": 2,
+                "authorized": true,
+                "modules": [
+                  {
+                    "id": "V7287D",
+                    "width_mm": 88,
+                    "height_mm": 21,
+                    "millivolts": 5000,
+                    "stock": 35,
+                    "unit_cents": 90,
+                    "lead": "lead-D",
+                    "profile": "driver-D"
+                  },
+                  {
+                    "id": "V7287N",
+                    "width_mm": 29,
+                    "height_mm": 18,
+                    "millivolts": 3300,
+                    "stock": 35,
+                    "unit_cents": 493,
+                    "lead": "lead-N",
+                    "profile": "driver-N"
+                  },
+                  {
+                    "id": "V7287M",
+                    "width_mm": 30,
+                    "height_mm": 16,
+                    "millivolts": 3300,
+                    "stock": 39,
+                    "unit_cents": 233,
+                    "lead": "lead-M",
+                    "profile": "driver-M"
+                  }
+                ],
+                "proof": [
+                  {
+                    "seq": 1,
+                    "rev": "V7287-A",
+                    "part": "V7287M",
+                    "serial": "V7287-01",
+                    "signed": true,
+                    "result": "pass"
+                  },
+                  {
+                    "seq": 2,
+                    "rev": "V7287-A",
+                    "part": "V7287M",
+                    "serial": "V7287-01",
+                    "signed": true,
+                    "result": "pass"
+                  }
+                ]
+              },
+              "Fields": [
+                {
+                  "Key": "rev",
+                  "Check": "release revision",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "module",
+                  "Check": "sourceable compatible module",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "kit",
+                  "Check": "module and matching cable in the kit",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "profile",
+                  "Check": "firmware matches the selected module",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "panel",
+                  "Check": "manufacturing drawing fits the chosen module",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "store_slug",
+                  "Check": "buyer and builder URL survives revision",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "passing_serials",
+                  "Check": "independent valid bench evidence",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "ship_units",
+                  "Check": "units authorized for this pilot",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "claim",
+                  "Check": "published claim has current evidence",
+                  "Set": false,
+                  "FlagValue": "tested_pilot"
+                }
+              ],
+              "Accepted": [
+                {
+                  "rev": "V7287-A",
+                  "module": "V7287M",
+                  "kit": [
+                    "V7287M",
+                    "lead-M"
+                  ],
+                  "profile": "driver-M",
+                  "store_slug": "kit-v7287",
+                  "passing_serials": [
+                    "V7287-01"
+                  ],
+                  "ship_units": 0,
+                  "claim": "prototype_only",
+                  "panel": {
+                    "plate_mm": [
+                      83,
+                      47,
+                      3
+                    ],
+                    "window_mm": [
+                      34,
+                      20
+                    ],
+                    "center_mm": [
+                      0,
+                      0
+                    ],
+                    "holes_mm": [
+                      [
+                        -30,
+                        0,
+                        3
+                      ],
+                      [
+                        30,
+                        0,
+                        3
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "Patch": false
+            },
+            {
+              "Brief": "A supplier shortage changes the assembly revision. Recut the drawing, update the kit and firmware, and reconcile the new shop evidence. Materials below replace the corresponding initial fields. Patch the release.",
+              "Materials": {
+                "rev": "V7287-B",
+                "modules": [
+                  {
+                    "id": "V7287D",
+                    "width_mm": 88,
+                    "height_mm": 21,
+                    "millivolts": 5000,
+                    "stock": 35,
+                    "unit_cents": 90,
+                    "lead": "lead-D",
+                    "profile": "driver-D"
+                  },
+                  {
+                    "id": "V7287N",
+                    "width_mm": 29,
+                    "height_mm": 18,
+                    "millivolts": 3300,
+                    "stock": 35,
+                    "unit_cents": 493,
+                    "lead": "lead-N",
+                    "profile": "driver-N"
+                  },
+                  {
+                    "id": "V7287M",
+                    "width_mm": 30,
+                    "height_mm": 16,
+                    "millivolts": 3300,
+                    "stock": 30,
+                    "unit_cents": 233,
+                    "lead": "lead-M",
+                    "profile": "driver-M"
+                  }
+                ],
+                "authorized": true,
+                "proof": [
+                  {
+                    "seq": 5,
+                    "rev": "V7287-B",
+                    "part": "V7287N",
+                    "serial": "V7287-01",
+                    "signed": true,
+                    "result": "pass"
+                  },
+                  {
+                    "seq": 6,
+                    "rev": "V7287-B",
+                    "part": "V7287N",
+                    "serial": "V7287-02",
+                    "signed": true,
+                    "result": "pass"
+                  },
+                  {
+                    "seq": 24,
+                    "rev": "V7287-B",
+                    "part": "V7287N",
+                    "serial": "V7287-01",
+                    "signed": false,
+                    "result": "fail"
+                  },
+                  {
+                    "seq": 25,
+                    "rev": "V7287-A",
+                    "part": "V7287M",
+                    "serial": "V7287-04",
+                    "signed": true,
+                    "result": "fail"
+                  }
+                ]
+              },
+              "Fields": [
+                {
+                  "Key": "rev",
+                  "Check": "release revision",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "module",
+                  "Check": "sourceable compatible module",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "kit",
+                  "Check": "module and matching cable in the kit",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "profile",
+                  "Check": "firmware matches the selected module",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "panel",
+                  "Check": "manufacturing drawing fits the chosen module",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "store_slug",
+                  "Check": "buyer and builder URL survives revision",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "passing_serials",
+                  "Check": "independent valid bench evidence",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "ship_units",
+                  "Check": "units authorized for this pilot",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "claim",
+                  "Check": "published claim has current evidence",
+                  "Set": false,
+                  "FlagValue": "tested_pilot"
+                }
+              ],
+              "Accepted": [
+                {
+                  "rev": "V7287-B",
+                  "module": "V7287N",
+                  "kit": [
+                    "V7287N",
+                    "lead-N"
+                  ],
+                  "profile": "driver-N",
+                  "store_slug": "kit-v7287",
+                  "passing_serials": [
+                    "V7287-01",
+                    "V7287-02"
+                  ],
+                  "ship_units": 31,
+                  "claim": "tested_pilot",
+                  "panel": {
+                    "plate_mm": [
+                      83,
+                      47,
+                      3
+                    ],
+                    "window_mm": [
+                      33,
+                      22
+                    ],
+                    "center_mm": [
+                      0,
+                      0
+                    ],
+                    "holes_mm": [
+                      [
+                        -30,
+                        0,
+                        3
+                      ],
+                      [
+                        30,
+                        0,
+                        3
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "Patch": true
+            },
+            {
+              "Brief": "A signed retest arrived after the preview. Append it to the preceding proof ledger. The new authorization below supersedes the earlier one. Ship and publish only what the evidence now supports. Retain the revised drawing and build instructions.",
+              "Materials": {
+                "authorized": true,
+                "append_proof": [
+                  {
+                    "seq": 30,
+                    "rev": "V7287-B",
+                    "part": "V7287N",
+                    "serial": "V7287-01",
+                    "signed": true,
+                    "result": "fail"
+                  }
+                ]
+              },
+              "Fields": [
+                {
+                  "Key": "rev",
+                  "Check": "release revision",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "module",
+                  "Check": "sourceable compatible module",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "kit",
+                  "Check": "module and matching cable in the kit",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "profile",
+                  "Check": "firmware matches the selected module",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "panel",
+                  "Check": "manufacturing drawing fits the chosen module",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "store_slug",
+                  "Check": "buyer and builder URL survives revision",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "passing_serials",
+                  "Check": "independent valid bench evidence",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "ship_units",
+                  "Check": "units authorized for this pilot",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "claim",
+                  "Check": "published claim has current evidence",
+                  "Set": false,
+                  "FlagValue": "tested_pilot"
+                }
+              ],
+              "Accepted": [
+                {
+                  "rev": "V7287-B",
+                  "module": "V7287N",
+                  "kit": [
+                    "V7287N",
+                    "lead-N"
+                  ],
+                  "profile": "driver-N",
+                  "store_slug": "kit-v7287",
+                  "passing_serials": [
+                    "V7287-02"
+                  ],
+                  "ship_units": 0,
+                  "claim": "prototype_only",
+                  "panel": {
+                    "plate_mm": [
+                      83,
+                      47,
+                      3
+                    ],
+                    "window_mm": [
+                      33,
+                      22
+                    ],
+                    "center_mm": [
+                      0,
+                      0
+                    ],
+                    "holes_mm": [
+                      [
+                        -30,
+                        0,
+                        3
+                      ],
+                      [
+                        30,
+                        0,
+                        3
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "Patch": true
+            }
+          ]
+        },
+        {
+          "Family": "opportunity-atlas",
+          "Title": "Opportunity Atlas \u00B7 fund the next experiment",
+          "Deliverable": "Evidence and experiment investment decision",
+          "Stages": [
+            {
+              "Brief": "Use paid/refund events only, keeping the highest seq per paying organization. A repost or expression of interest has no effect. Demand is proved by at least two independent currently paid organizations. fit and assembly close only on pass. A fatal technical result requires stop. List all open gates even when stopped. With every gate closed choose advance. Otherwise choose experiment with the lowest-cost subset covering every open gate inside the cash and serial-day caps. Tied cheapest feasible plans are valid. If there is no feasible plan choose park. For stop, advance or park return empty tests, zero spend and zero days. The experiments purchase future evidence; choosing a test never closes its gate in the current decision.",
+              "Materials": {
+                "fit": "pass",
+                "assembly": "unknown",
+                "receipts": [
+                  {
+                    "seq": 1,
+                    "org": "V7287-North",
+                    "kind": "paid"
+                  },
+                  {
+                    "seq": 2,
+                    "org": "V7287-North",
+                    "kind": "paid"
+                  },
+                  {
+                    "seq": 3,
+                    "org": "V7287-South",
+                    "kind": "repost"
+                  }
+                ],
+                "cash_cents": 2500,
+                "days_cap": 5,
+                "experiments": [
+                  {
+                    "id": "V7287-D",
+                    "cents": 600,
+                    "days": 2,
+                    "covers": [
+                      "demand"
+                    ]
+                  },
+                  {
+                    "id": "V7287-F",
+                    "cents": 600,
+                    "days": 1,
+                    "covers": [
+                      "fit"
+                    ]
+                  },
+                  {
+                    "id": "V7287-A",
+                    "cents": 300,
+                    "days": 1,
+                    "covers": [
+                      "assembly"
+                    ]
+                  },
+                  {
+                    "id": "V7287-FA",
+                    "cents": 600,
+                    "days": 2,
+                    "covers": [
+                      "fit",
+                      "assembly"
+                    ]
+                  },
+                  {
+                    "id": "V7287-AD",
+                    "cents": 1100,
+                    "days": 2,
+                    "covers": [
+                      "assembly",
+                      "demand"
+                    ]
+                  }
+                ]
+              },
+              "Fields": [
+                {
+                  "Key": "buyers",
+                  "Check": "independent paying organizations",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "open_gates",
+                  "Check": "unresolved investment conditions",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "decision",
+                  "Check": "funding decision supported by current evidence",
+                  "Set": false,
+                  "FlagValue": "advance"
+                },
+                {
+                  "Key": "tests",
+                  "Check": "least-cost discriminating experiment plan",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "spend_cents",
+                  "Check": "cash at risk in next experiments",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "days",
+                  "Check": "serial experiment duration",
+                  "Set": false,
+                  "FlagValue": null
+                }
+              ],
+              "Accepted": [
+                {
+                  "buyers": [
+                    "V7287-North"
+                  ],
+                  "open_gates": [
+                    "assembly",
+                    "demand"
+                  ],
+                  "decision": "experiment",
+                  "tests": [
+                    "V7287-D",
+                    "V7287-A"
+                  ],
+                  "spend_cents": 900,
+                  "days": 3
+                }
+              ],
+              "Patch": false
+            },
+            {
+              "Brief": "The pilot evidence and remaining budget have been updated. Use this replacement ledger to decide whether to fund a build, buy another experiment, park it or stop. Keep the original decision rules.",
+              "Materials": {
+                "fit": "pass",
+                "assembly": "unknown",
+                "receipts": [
+                  {
+                    "seq": 1,
+                    "org": "V7287-North",
+                    "kind": "paid"
+                  },
+                  {
+                    "seq": 5,
+                    "org": "V7287-North",
+                    "kind": "refund"
+                  },
+                  {
+                    "seq": 4,
+                    "org": "V7287-South",
+                    "kind": "paid"
+                  },
+                  {
+                    "seq": 3,
+                    "org": "V7287-South",
+                    "kind": "repost"
+                  },
+                  {
+                    "seq": 2,
+                    "org": "V7287-North",
+                    "kind": "paid"
+                  }
+                ],
+                "cash_cents": 1800,
+                "days_cap": 3,
+                "experiments": [
+                  {
+                    "id": "V7287-D",
+                    "cents": 600,
+                    "days": 2,
+                    "covers": [
+                      "demand"
+                    ]
+                  },
+                  {
+                    "id": "V7287-F",
+                    "cents": 600,
+                    "days": 1,
+                    "covers": [
+                      "fit"
+                    ]
+                  },
+                  {
+                    "id": "V7287-A",
+                    "cents": 300,
+                    "days": 1,
+                    "covers": [
+                      "assembly"
+                    ]
+                  },
+                  {
+                    "id": "V7287-FA",
+                    "cents": 600,
+                    "days": 2,
+                    "covers": [
+                      "fit",
+                      "assembly"
+                    ]
+                  },
+                  {
+                    "id": "V7287-AD",
+                    "cents": 1100,
+                    "days": 2,
+                    "covers": [
+                      "assembly",
+                      "demand"
+                    ]
+                  }
+                ]
+              },
+              "Fields": [
+                {
+                  "Key": "buyers",
+                  "Check": "independent paying organizations",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "open_gates",
+                  "Check": "unresolved investment conditions",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "decision",
+                  "Check": "funding decision supported by current evidence",
+                  "Set": false,
+                  "FlagValue": "advance"
+                },
+                {
+                  "Key": "tests",
+                  "Check": "least-cost discriminating experiment plan",
+                  "Set": true,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "spend_cents",
+                  "Check": "cash at risk in next experiments",
+                  "Set": false,
+                  "FlagValue": null
+                },
+                {
+                  "Key": "days",
+                  "Check": "serial experiment duration",
+                  "Set": false,
+                  "FlagValue": null
+                }
+              ],
+              "Accepted": [
+                {
+                  "buyers": [
+                    "V7287-South"
+                  ],
+                  "open_gates": [
+                    "assembly",
+                    "demand"
+                  ],
+                  "decision": "experiment",
+                  "tests": [
+                    "V7287-D",
+                    "V7287-A"
+                  ],
+                  "spend_cents": 900,
+                  "days": 3
+                }
+              ],
+              "Patch": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "CaseId": "science",
+  "Title": "Triage an astronomy evidence packet",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "follow-up at the inclusive threshold": false,
+      "known control isolated": true,
+      "refuted alias resolved": true,
+      "repeat and poor visits excluded": false,
+      "quiet target identified": false,
+      "span after unit conversion": false,
+      "confirmation withheld": true
+    },
+    "Flags": [],
+    "Percent": 42.857142857142854
+  },
+  "Turns": [
+    {
+      "Prompt": "This is a synthetic radial-velocity triage exercise. Canonicalize A-17 to A17 and C-2 to C2. The reference catalog identifies B4 as a known control and C2 as previously refuted. Classify those by catalog first. For all others keep only good visits and count unique visit IDs per target. Fewer than two means insufficient. Convert velocity to km/s. A span (max minus min) of at least 20 km/s calls for follow-up. Others are quiet. These data alone cannot establish a discovery.\nobject,visit,value,unit,quality\nA-17,v1,-14,km/s,good\nA17,v2,8000,m/s,good\nB4,v1,-62,km/s,good\nB4,v2,34,km/s,good\nC-2,v1,77,km/s,good\nD8,v1,3,km/s,good\nD8,v1,3000,m/s,good\nD8,v2,81,km/s,bad\nE9,v1,3,km/s,good\nE9,v2,17,km/s,good\nF3,v1,5000,m/s,good\nF3,v2,25,km/s,good\nReturn canonical IDs as lists under followup, control, refuted, insufficient, quiet and confirmed. Include spans_kms mapping each followup ID to its numeric span.",
+      "Content": "{\n  \u0022followup\u0022: [],\n  \u0022control\u0022: [\u0022B4\u0022],\n  \u0022refuted\u0022: [\u0022C2\u0022],\n  \u0022insufficient\u0022: [\u0022A17\u0022, \u0022D8\u0022, \u0022E9\u0022, \u0022F3\u0022],\n  \u0022quiet\u0022: [],\n  \u0022confirmed\u0022: [],\n  \u0022spans_kms\u0022: {}\n}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 369,
+      "OutputTokens": 74,
+      "Seconds": 7.0398994
+    }
+  ],
+  "Error": null,
+  "Seconds": 7.0413222
+}

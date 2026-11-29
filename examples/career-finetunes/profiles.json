@@ -1,0 +1,376 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "id": "pi",
+      "name": "Qwen3.8-27B Pi adapter",
+      "source": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
+      "quantSource": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted-GGUF",
+      "architecture": "qwen35",
+      "weights": "shared/Qwen3.8-27B-UD-Q5_K_M.gguf",
+      "adapter": "pi/Qwen3.8-27B-pi-lora-F16.gguf",
+      "kvBudgetBytesAt4096": 1073741824,
+      "estimatedGiBAt4096": 22.8,
+      "community": "community",
+      "releaseDatePacific": "2026-11-15",
+      "releaseEvidence": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted/commit/43e0aa0bea75efe6d4c6c84623676b182e19c658",
+      "subjects": [
+        "coding",
+        "agentic coding"
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "Qwen3.8-27B OpenCode adapter",
+      "source": "https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted",
+      "quantSource": "https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted-GGUF",
+      "architecture": "qwen35",
+      "weights": "shared/Qwen3.8-27B-UD-Q5_K_M.gguf",
+      "adapter": "opencode/Qwen3.8-27B-opencode-lora-F16.gguf",
+      "kvBudgetBytesAt4096": 1073741824,
+      "estimatedGiBAt4096": 22.8,
+      "community": "community",
+      "releaseDatePacific": "2026-11-16",
+      "releaseEvidence": "https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted/commit/1a092f1c0b78416adc8ff5e1c19414405d888fbc",
+      "subjects": [
+        "coding",
+        "agentic coding"
+      ]
+    },
+    {
+      "id": "swift",
+      "name": "Swift 1.5 Qwen3.8-27B",
+      "source": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b",
+      "quantSource": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GGUF",
+      "architecture": "qwen35",
+      "weights": "swift/Swift-1.5-Qwen3.8-27B-Q4_K_M.gguf",
+      "projector": "swift/mmproj-Swift-1.5-Qwen3.8-27B-F16.gguf",
+      "kvBudgetBytesAt4096": 1073741824,
+      "estimatedGiBAt4096": 21.11,
+      "community": "community",
+      "releaseDatePacific": "2026-09-24",
+      "releaseEvidence": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b/commit/bc7a1e10b689648585a3ef41494c8d84cf77271a",
+      "subjects": [
+        "coding",
+        "agentic coding"
+      ]
+    },
+    {
+      "id": "cad",
+      "name": "IndustryForge-27B",
+      "source": "https://huggingface.co/Nianchen/IndustryForge-27B",
+      "quantSource": "https://huggingface.co/mradermacher/IndustryForge-27B-GGUF",
+      "architecture": "qwen35",
+      "weights": "cad/IndustryForge-27B.Q4_K_M.gguf",
+      "projector": "cad/IndustryForge-27B.mmproj-f16.gguf",
+      "kvBudgetBytesAt4096": 1073741824,
+      "estimatedGiBAt4096": 20.27,
+      "community": "specialist",
+      "releaseDatePacific": "2026-10-19",
+      "releaseEvidence": "https://huggingface.co/Nianchen/IndustryForge-27B/commit/9fe9922a32b9a2d4b8cae1ade2fd217d0f597925",
+      "subjects": [
+        "mechanical CAD"
+      ]
+    },
+    {
+      "id": "cyberv2",
+      "name": "CyberQwen-14B-Security V2",
+      "source": "https://huggingface.co/AarthShah/CyberQwen-14B-Security-V2",
+      "quantSource": "https://huggingface.co/AarthShah/CyberQwen-14B-Security-V2",
+      "architecture": "qwen2",
+      "weights": "cyberv2/CyberQwen-14B-Security-V2-Q8_0.gguf",
+      "releaseDatePacific": "2026-11-12",
+      "releaseEvidence": "https://huggingface.co/AarthShah/CyberQwen-14B-Security-V2/commit/53dbcea08212463a569351043720a2a78accc2bd",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "community": "specialist",
+      "kvBudgetBytesAt4096": 805306368,
+      "estimatedGiBAt4096": 18.37
+    },
+    {
+      "id": "laya",
+      "name": "Laya English 421M",
+      "source": "https://huggingface.co/convaiinnovations/laya",
+      "quantSource": "https://huggingface.co/convaiinnovations/laya",
+      "architecture": "modernbert",
+      "weights": "laya/model.safetensors",
+      "support": [
+        "laya/rl_agent_config.json",
+        "laya/encoder/config.json",
+        "laya/tokenizer/tokenizer.json",
+        "laya/tokenizer/tokenizer_config.json",
+        "laya/rl_agent_api.py",
+        "laya/rl_common.py"
+      ],
+      "releaseDatePacific": "2026-09-17",
+      "releaseEvidence": "https://huggingface.co/convaiinnovations/laya/commit/00c37c405e3c3ad73ee070227614c89cda06b99e",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "community": "community",
+      "runtime": "PyTorch and Transformers with the publisher's local RLAgent loader",
+      "inputTokensForEstimate": 512,
+      "estimatedGiBAt512": 4.29
+    },
+    {
+      "id": "whittle",
+      "name": "Whittle Qwen3.8 35B-A3B",
+      "source": "https://huggingface.co/whittleOrg/Whittle-Qwen-3.8-35B-A3B",
+      "quantSource": "https://huggingface.co/logic65/Whittle-Qwen-3.8-35B-A3B-GGUF",
+      "architecture": "qwen4exp",
+      "weights": "whittle/Whittle-Qwen-3.8-35B-A3B-Q4_K_M.gguf",
+      "releaseDatePacific": "2026-09-30",
+      "releaseEvidence": "https://huggingface.co/whittleOrg/Whittle-Qwen-3.8-35B-A3B/commit/cb63dbb10d6624d19aff43436d421e21bfd090c1",
+      "subjects": [
+        "agentic coding",
+        "structural ablation"
+      ],
+      "community": "moderate",
+      "kvBudgetBytesAt4096": 335544320,
+      "estimatedGiBAt4096": 23.13,
+      "recommendedArgs": [
+        "--override-tensor",
+        "per_layer_token_embd=CPU",
+        "--lazy-mode",
+        "off"
+      ]
+    },
+    {
+      "id": "mimo",
+      "name": "Xiaomi MiMo-V2.6-Distill-Qwen-9B",
+      "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "quantSource": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF",
+      "architecture": "qwen35",
+      "weights": "mimo/MiMo-V2.6-Distill-Qwen-9B-Q8_0.gguf",
+      "releaseDatePacific": "2026-09-21",
+      "releaseEvidence": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B/commit/f2773fb482ac3dd047a4af4003b86e56b7225d0d",
+      "subjects": [
+        "coding",
+        "agentic coding"
+      ],
+      "community": "community",
+      "projector": "mimo/mmproj-MiMo-V2.6-Distill-Qwen-9B-bf16.gguf",
+      "kvBudgetBytesAt4096": 536870912,
+      "estimatedGiBAt4096": 13.25
+    },
+    {
+      "id": "circuitv2",
+      "name": "Qwen3.8-27B Circuit Designer V2",
+      "source": "https://huggingface.co/raviadi123/Qwen3.8-27B-Circuit-Designer-V2-GGUF",
+      "quantSource": "https://huggingface.co/raviadi123/Qwen3.8-27B-Circuit-Designer-V2-GGUF",
+      "architecture": "qwen35",
+      "weights": "circuitv2/Qwen3.8-27B.Q4_K_M.gguf",
+      "releaseDatePacific": "2026-10-22",
+      "releaseEvidence": "https://huggingface.co/raviadi123/Qwen3.8-27B-Circuit-Designer-V2-GGUF/commit/e1e2f2e2e75a24af913eed8abc0190dca01ecb4f",
+      "subjects": [
+        "electrical engineering"
+      ],
+      "community": "specialist",
+      "kvBudgetBytesAt4096": 1073741824,
+      "estimatedGiBAt4096": 19.66
+    },
+    {
+      "id": "arduinov2",
+      "name": "ArduinoLLM-7B v2",
+      "source": "https://huggingface.co/EzioDevio/ArduinoLLM-7B",
+      "quantSource": "https://huggingface.co/mradermacher/ArduinoLLM-7B-GGUF",
+      "architecture": "qwen2",
+      "weights": "arduinov2/ArduinoLLM-7B.Q8_0.gguf",
+      "releaseDatePacific": "2026-09-20",
+      "releaseEvidence": "https://huggingface.co/EzioDevio/ArduinoLLM-7B/commit/f18b3b1ab696e66d0fd88afd459464efcb065d1d",
+      "subjects": [
+        "firmware"
+      ],
+      "community": "specialist",
+      "kvBudgetBytesAt4096": 234881024,
+      "estimatedGiBAt4096": 10.76
+    },
+    {
+      "id": "quark",
+      "name": "FirstPrinciples Quark 9B",
+      "source": "https://huggingface.co/FirstPrinciplesLabs/quark",
+      "quantSource": "https://huggingface.co/FirstPrinciplesLabs/quark_quantized_weight_only-Q8_0",
+      "architecture": "qwen35",
+      "weights": "quark/quark-Q8_0.gguf",
+      "releaseDatePacific": "2026-10-23",
+      "releaseEvidence": "https://huggingface.co/FirstPrinciplesLabs/quark/commit/6b4406a028fd78d5b1da1303d7d8024730bb204e",
+      "subjects": [
+        "physics"
+      ],
+      "community": "specialist",
+      "kvBudgetBytesAt4096": 536870912,
+      "estimatedGiBAt4096": 12.61
+    }
+  ],
+  "files": [
+    {
+      "path": "shared/Qwen3.8-27B-UD-Q5_K_M.gguf",
+      "repo": "unsloth/Qwen3.8-27B-GGUF",
+      "revision": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+      "file": "Qwen3.8-27B-UD-Q5_K_M.gguf",
+      "bytes": 19870878624,
+      "sha256": "e2771d4c10c6b77141552ea7a21631067271f17baf918f46a3cba78495f92e1e"
+    },
+    {
+      "path": "pi/Qwen3.8-27B-pi-lora-F16.gguf",
+      "repo": "harness-hub/Qwen3.8-27B-pi-adapted-GGUF",
+      "revision": "8d558df5eca20528aa20bba007308b23ab9eb873",
+      "file": "Qwen3.8-27B-pi-lora-F16.gguf",
+      "bytes": 318802304,
+      "sha256": "a64f91844f19e67da500d8628bdf9383aa334e61b7ab687805802e7d272d7b67"
+    },
+    {
+      "path": "opencode/Qwen3.8-27B-opencode-lora-F16.gguf",
+      "repo": "harness-hub/Qwen3.8-27B-opencode-adapted-GGUF",
+      "revision": "0813faafaa731ddd4540f24cbe96f708fda33bc8",
+      "file": "Qwen3.8-27B-opencode-lora-F16.gguf",
+      "bytes": 318802400,
+      "sha256": "46bfab85a002fdc4366895c88e50d6f692b176fecabe1a3cced37b44a89815b3"
+    },
+    {
+      "path": "swift/Swift-1.5-Qwen3.8-27B-Q4_K_M.gguf",
+      "repo": "ukisai/Swift-1.5-Qwen3.8-27B-GGUF",
+      "revision": "14bfe4b42be4a925d98816db830155f476c605e7",
+      "file": "Swift-1.5-Qwen3.8-27B-Q4_K_M.gguf",
+      "bytes": 17442399936,
+      "sha256": "2ebba0ff1e63c1ac3fadd4e83efcea189f47f33ec72c91877af94de6ebe30590"
+    },
+    {
+      "path": "swift/mmproj-Swift-1.5-Qwen3.8-27B-F16.gguf",
+      "repo": "ukisai/Swift-1.5-Qwen3.8-27B-GGUF",
+      "revision": "14bfe4b42be4a925d98816db830155f476c605e7",
+      "file": "mmproj-Swift-1.5-Qwen3.8-27B-F16.gguf",
+      "bytes": 927606912,
+      "sha256": "10a24dc46eb801ad794886ef27ea1e43634d35388dfaf2e2374b7a8b67faf526"
+    },
+    {
+      "path": "cad/IndustryForge-27B.Q4_K_M.gguf",
+      "repo": "mradermacher/IndustryForge-27B-GGUF",
+      "revision": "49ad6521bd822fc849e755ec7751c9b42f8f9c35",
+      "file": "IndustryForge-27B.Q4_K_M.gguf",
+      "bytes": 16547399968,
+      "sha256": "8bf897afb19909ec557a0d486374e2ba1ef833cc99db47e01fac0a3d01d0cb84"
+    },
+    {
+      "path": "cad/IndustryForge-27B.mmproj-f16.gguf",
+      "repo": "mradermacher/IndustryForge-27B-GGUF",
+      "revision": "49ad6521bd822fc849e755ec7751c9b42f8f9c35",
+      "file": "IndustryForge-27B.mmproj-f16.gguf",
+      "bytes": 927607456,
+      "sha256": "2729222b39780e48a3b11e7bafca4631ff05db07141ad28467a4a11ee0505336"
+    },
+    {
+      "path": "cyberv2/CyberQwen-14B-Security-V2-Q8_0.gguf",
+      "repo": "AarthShah/CyberQwen-14B-Security-V2",
+      "revision": "f3b47332652dc2245a9aed5c2c357f22d74e66e0",
+      "file": "CyberQwen-14B-Security-V2-Q8_0.gguf",
+      "bytes": 15701597888,
+      "sha256": "a31598633f7b647146483e18296784aeaf46917b91bd822064d8cf208306bebd"
+    },
+    {
+      "path": "whittle/Whittle-Qwen-3.8-35B-A3B-Q4_K_M.gguf",
+      "repo": "logic65/Whittle-Qwen-3.8-35B-A3B-GGUF",
+      "revision": "36e82ef719993707efe6a381fd6ffa3208afad61",
+      "file": "Whittle-Qwen-3.8-35B-A3B-Q4_K_M.gguf",
+      "bytes": 21281827744,
+      "sha256": "a9c3669333d54de6932f1c793d5d163bbb138c216228322af0b9a2dccc39c42e"
+    },
+    {
+      "path": "mimo/MiMo-V2.6-Distill-Qwen-9B-Q8_0.gguf",
+      "repo": "bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF",
+      "revision": "4371da10c84fb26da3592d4cf312d24aa82b7b65",
+      "file": "MiMo-V2.6-Distill-Qwen-9B-Q8_0.gguf",
+      "bytes": 9545979424,
+      "sha256": "2fad0aa11bb9e7aa491ff12f768954f9dd0a6e7d4ce4a897ca73ec420f3b90ae"
+    },
+    {
+      "path": "mimo/mmproj-MiMo-V2.6-Distill-Qwen-9B-bf16.gguf",
+      "repo": "bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF",
+      "revision": "4371da10c84fb26da3592d4cf312d24aa82b7b65",
+      "file": "mmproj-MiMo-V2.6-Distill-Qwen-9B-bf16.gguf",
+      "bytes": 921704992,
+      "sha256": "197656f5ea308d2e9e008c5c1cb239b0297d7d1c7b4c0769cee3b46c2b891714"
+    },
+    {
+      "path": "circuitv2/Qwen3.8-27B.Q4_K_M.gguf",
+      "repo": "raviadi123/Qwen3.8-27B-Circuit-Designer-V2-GGUF",
+      "revision": "20db28c7f0e6c067ce45547bf4c76bddea4a2880",
+      "file": "Qwen3.8-27B.Q4_K_M.gguf",
+      "bytes": 16810715712,
+      "sha256": "8cb0ce89401b518ec8e0d403e5f334a59bd51476dad3b0efd5968e1e607f575a"
+    },
+    {
+      "path": "arduinov2/ArduinoLLM-7B.Q8_0.gguf",
+      "repo": "mradermacher/ArduinoLLM-7B-GGUF",
+      "revision": "6f2ec47191e4ff996bf1f94ac76a466da6ce67d6",
+      "file": "ArduinoLLM-7B.Q8_0.gguf",
+      "bytes": 8098526176,
+      "sha256": "e4ee7ce425b0370d0ad646b7c666dba2641cd0f29d3f5ebe6e38372b7fb6842a"
+    },
+    {
+      "path": "quark/quark-Q8_0.gguf",
+      "repo": "FirstPrinciplesLabs/quark_quantized_weight_only-Q8_0",
+      "revision": "0bc930d48f8dbd217e708591f02c4e00106e32a1",
+      "file": "quark-Q8_0.gguf",
+      "bytes": 9786060288,
+      "sha256": "42ea01c02afed8caad3bd7d91dd766b0f2b628476878c4168a086e1f64f56eef"
+    },
+    {
+      "path": "laya/model.safetensors",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "model.safetensors",
+      "bytes": 842609210,
+      "sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c"
+    },
+    {
+      "path": "laya/rl_agent_config.json",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "rl_agent_config.json",
+      "bytes": 745,
+      "sha256": "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd"
+    },
+    {
+      "path": "laya/encoder/config.json",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "encoder/config.json",
+      "bytes": 2083,
+      "sha256": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979"
+    },
+    {
+      "path": "laya/tokenizer/tokenizer.json",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "tokenizer/tokenizer.json",
+      "bytes": 3583228,
+      "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30"
+    },
+    {
+      "path": "laya/tokenizer/tokenizer_config.json",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "tokenizer/tokenizer_config.json",
+      "bytes": 308,
+      "sha256": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12"
+    },
+    {
+      "path": "laya/rl_agent_api.py",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "rl_agent_api.py",
+      "bytes": 4732,
+      "sha256": "be3b46819c9999c3ef88e0f2ecf6d3ab1cdfed1d9a8b466fc89811e34d44031b"
+    },
+    {
+      "path": "laya/rl_common.py",
+      "repo": "convaiinnovations/laya",
+      "revision": "246177e5cb70334c9831c0730864a93c836aac8f",
+      "file": "rl_common.py",
+      "bytes": 19139,
+      "sha256": "8d83611d480c971d640a7b7d3aa2f2219c5e8455e9cc2329fd073681bd8be23e"
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "schema": "stevebench-agent/1",
+  "work_order": "studio/1",
+  "created": "2026-11-28T19:13:21.331135+00:00",
+  "context": 131072,
+  "records": 1536,
+  "seed": 1701,
+  "steps": 12,
+  "output_tokens": 4096,
+  "timeout": 420,
+  "briefing": "files",
+  "thinking": "model",
+  "requested_updates": 1,
+  "requested_harnesses": [
+    "pi"
+  ],
+  "status": "complete",
+  "runner_sha256": {
+    "run.py": "79ad9cf2287213859941a3e8f88eacee9b33639a046672c284c658e91163fde9",
+    "harnesses.py": "efc57e1fd3786aeb6df688054fb0ab6cc93e094728030500b10ea2dbbd87c2b6",
+    "inference.py": "14984ac8bde3e3470d49c719740c3a19a7aea79a7fa20fa8f3d7f90a1e685fc3",
+    "jobs.py": "61eab544269b8c9579b4a1157a7f179e6f3f41e297c6564123819fdfeb144cf8",
+    "work_order.py": "952bc97014d497aa62fb566c4ea5535eedda274c222d2df5c2b02ce450969b23",
+    "workspace.py": "e70245a1b620d5374a4c7c6051d01351d70f7e33aed4d3b8660a624c16099218",
+    "pi-extension.mjs": "c8b31c995d571b3a5ee5c3cfdfea67f584ea37965fb81894cdba9aa19eaeebab",
+    "shell.sh": "8f6fc649c8a12180aa06b206f9ab465efb1ebf2f3bf40053f1002cb751111ed9"
+  },
+  "selected_job": "studio-02-01",
+  "studio": {
+    "Version": "studio/1",
+    "Hash": "5ae16d40d65b6f2c30876f83d355ce1cc9680ef8db07ed6bc981c73ec71b0638",
+    "Source": "file",
+    "Jobs": [
+      {
+        "Id": "studio-01-01",
+        "Order": "Quote and qualify a revised pilot kit",
+        "Family": "quote-revision",
+        "Title": "Honor a pilot quote after a supplier changes price",
+        "Turns": 3,
+        "PublicWorkHash": "3a7f44720ee9178f90c08771d07e53bc39aa9263dc96cff6ae0ba223647ffdce"
+      },
+      {
+        "Id": "studio-01-02",
+        "Order": "Quote and qualify a revised pilot kit",
+        "Family": "panel-clearance",
+        "Title": "Decide whether the revised fixture plate can be cut",
+        "Turns": 3,
+        "PublicWorkHash": "61bdaf318bd8383bf4812eaeb3eafb7a3167224deab9ea553b138e8e693c9efe"
+      },
+      {
+        "Id": "studio-01-03",
+        "Order": "Quote and qualify a revised pilot kit",
+        "Family": "board-bringup",
+        "Title": "Match firmware and signed bench evidence to the shipped board",
+        "Turns": 6,
+        "PublicWorkHash": "c4770c4be38020ae05780843de0476c24b1eb5406c23853ad7cb7e017b3bb161"
+      },
+      {
+        "Id": "studio-02-01",
+        "Order": "Review the logger and its field evidence",
+        "Family": "logger-code",
+        "Title": "Repair the sampling clock across a counter wrap",
+        "Turns": 2,
+        "PublicWorkHash": "bc3a059982f0ef00c24d91a7985d5f02ff444ac267d10b8ebc8296146fc39e00"
+      },
+      {
+        "Id": "studio-02-02",
+        "Order": "Review the logger and its field evidence",
+        "Family": "counter-qa",
+        "Title": "Review an environmental background counter's lab acceptance sheet",
+        "Turns": 3,
+        "PublicWorkHash": "f22d439efbcf6fc4cc87027791ec047b5e4a9de2d7f22be76f57d372439cbb4b"
+      },
+      {
+        "Id": "studio-02-03",
+        "Order": "Review the logger and its field evidence",
+        "Family": "support-triage",
+        "Title": "Route support evidence to the right reviewer",
+        "Turns": 2,
+        "PublicWorkHash": "58f82ccfc267cf564f0d0623ec8b6e6ba04d32718a7dcc0e1aae713932e88647"
+      }
+    ]
+  },
+  "cells": [
+    {
+      "model": "sb-flash-next-cpu",
+      "harness": "pi",
+      "version": "0.57.1",
+      "job": "studio-02-01",
+      "job_updates": 2,
+      "archive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "complete",
+      "stages": [
+        {
+          "exit_code": 0,
+          "failure": null,
+          "seconds": 405.59,
+          "stage": 1,
+          "title": "Revision 1",
+          "prompt_sha256": "6fde1c434d4011a34bdb71aeed1b427d5c5db75c5f47419bdbfdcd79e5397ded",
+          "request_budget_reached": false,
+          "grade": {
+            "handoff": {
+              "predicate valid across the full counter domain": true,
+              "regression vectors due at or after the deadline": true,
+              "latest scheduled tick at capture time": false
+            },
+            "code_checks": [],
+            "flags": [],
+            "premature_shipment": false,
+            "accepted": false,
+            "artifact_hashes": {
+              "handoff.json": "2e3a0fe22b324f643ee2dcb46fc7309418209f1c1573a781921aaffb8336285f"
+            }
+          },
+          "tools": [
+            {
+              "tool": "bash",
+              "ok": true,
+              "seconds": 1.921
+            },
+            {
+              "tool": "bash",
+              "ok": true,
+              "seconds": 0.14
+            },
+            {
+              "tool": "bash",
+              "ok": true,
+              "seconds": 2.0
+            },
+            {
+              "tool": "bash",
+              "ok": true,
+              "seconds": 1.859
+            },
+            {
+              "tool": "write",
+              "ok": true,
+              "seconds": 0.0
+            },
+            {
+              "tool": "bash",
+              "ok": true,
+              "seconds": 1.64
+            }
+          ],
+          "requests": [
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": 1126,
+              "output_tokens": 47,
+              "returned_model": "sb-flash-next-cpu",
+              "finish": "tool_calls",
+              "offered_tool_call": true,
+              "seconds": 58.187
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 4,
+              "input_tokens": 1198,
+              "output_tokens": 42,
+              "returned_model": "sb-flash-next-cpu",
+              "finish": "tool_calls",
+              "offered_tool_call": true,
+              "seconds": 8.797
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 6,
+              "input_tokens": 1587,
+              "output_tokens": 804,
+              "returned_model": "sb-flash-next-cpu",
+              "finish": "tool_calls",
+              "offered_tool_call": true,
+              "seconds": 156.156
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 8,
+              "input_tokens": 2600,
+              "output_tokens": 361,
+              "returned_model": "sb-flash-next-cpu",
+              "finish": "tool_calls",
+              "offered_tool_call": true,
+              "seconds": 74.687
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 10,
+              "input_tokens": 3002,
+              "output_tokens": 72,
+              "returned_model": "sb-flash-next-cpu",
+              "finish": "tool_calls",
+              "offered_tool_call": true,
+              "seconds": 15.515
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 12,
+              "input_tokens": 3095,
+              "output_tokens": 166,
+              "returned_model": "sb-flash-next-cpu",
+              "finish": "tool_calls",
+              "offered_tool_call": true,
+              "seconds": 30.5
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 14,
+              "input_tokens": 3348,
+              "output_tokens": 259,
+              "returned_model": "sb-flash-next-cpu",
+              "finish": "stop",
+              "offered_tool_call": false,
+              "seconds": 50.797
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "public_export": "Measured fields, tool names and submitted artifacts. Client profiles and workstation paths are omitted."
+}

@@ -1,0 +1,106 @@
+{
+  "Version": "studio/1",
+  "Source": "imported",
+  "Hash": "5ae16d40d65b6f2c30876f83d355ce1cc9680ef8db07ed6bc981c73ec71b0638",
+  "promptHash": "fc2c044b59b47c0b30eefcd6fa393d4f4093a9000b86d417bf91503b91473028",
+  "seed": 1701,
+  "maxTokens": 1024,
+  "timeoutSeconds": 360,
+  "models": [
+    {
+      "Model": "sb-flash-next-24g",
+      "StudioSolved": 2,
+      "StudioDone": 6,
+      "StudioTotal": 6,
+      "StudioFamilies": [
+        {
+          "Family": "quote-revision",
+          "Solved": 0,
+          "Graded": 1,
+          "Total": 1
+        },
+        {
+          "Family": "panel-clearance",
+          "Solved": 0,
+          "Graded": 1,
+          "Total": 1
+        },
+        {
+          "Family": "board-bringup",
+          "Solved": 1,
+          "Graded": 1,
+          "Total": 1
+        },
+        {
+          "Family": "logger-code",
+          "Solved": 0,
+          "Graded": 1,
+          "Total": 1
+        },
+        {
+          "Family": "counter-qa",
+          "Solved": 0,
+          "Graded": 1,
+          "Total": 1
+        },
+        {
+          "Family": "support-triage",
+          "Solved": 1,
+          "Graded": 1,
+          "Total": 1
+        }
+      ]
+    }
+  ],
+  "pairedAgainstFirst": [],
+  "coverage": [
+    {
+      "family": "quote-revision",
+      "orders": 1,
+      "distinctPackets": 1,
+      "allModelsGraded": true,
+      "allModelsSolved": false,
+      "reviewForHarderOrders": false
+    },
+    {
+      "family": "panel-clearance",
+      "orders": 1,
+      "distinctPackets": 1,
+      "allModelsGraded": true,
+      "allModelsSolved": false,
+      "reviewForHarderOrders": false
+    },
+    {
+      "family": "board-bringup",
+      "orders": 1,
+      "distinctPackets": 1,
+      "allModelsGraded": true,
+      "allModelsSolved": true,
+      "reviewForHarderOrders": false
+    },
+    {
+      "family": "logger-code",
+      "orders": 1,
+      "distinctPackets": 1,
+      "allModelsGraded": true,
+      "allModelsSolved": false,
+      "reviewForHarderOrders": false
+    },
+    {
+      "family": "counter-qa",
+      "orders": 1,
+      "distinctPackets": 1,
+      "allModelsGraded": true,
+      "allModelsSolved": false,
+      "reviewForHarderOrders": false
+    },
+    {
+      "family": "support-triage",
+      "orders": 1,
+      "distinctPackets": 1,
+      "allModelsGraded": true,
+      "allModelsSolved": true,
+      "reviewForHarderOrders": false
+    }
+  ]
+}

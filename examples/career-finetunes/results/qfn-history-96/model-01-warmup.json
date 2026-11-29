@@ -1,0 +1,17 @@
+{
+  "requested": "sb-flash-next-24g",
+  "returned": "sb-flash-next-24g",
+  "endpoint": "http://127.0.0.1:8899/v1",
+  "provider": "Local API",
+  "seconds": 13.5790191,
+  "inventory": [
+    {
+      "Id": "sb-flash-next-24g",
+      "Quant": null,
+      "Loaded": null,
+      "Owner": "llamacpp"
+    }
+  ],
+  "appliedFit": null,
+  "error": null
+}

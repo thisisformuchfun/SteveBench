@@ -1,0 +1,256 @@
+{
+  "purpose": "Offline end-to-end loading, inference, export and grading with one small chat model under a 256-token reply limit.",
+  "applicationVersion": "0.5.0",
+  "executableSha256": "9e3c27ef9c091599bee913cff973a665985ac20ef5107536489e4d1d1613f00c",
+  "suite": "0.2.0",
+  "studio": {
+    "version": "studio/1",
+    "source": "generated",
+    "packSha256": "40ff349158532d2429e7521d1e7da289a7f2da9f11ae2a5d17f3707539619857",
+    "families": [
+      {
+        "Family": "forgequote",
+        "Solved": 0,
+        "Graded": 1,
+        "Total": 1
+      },
+      {
+        "Family": "meatbag-labs",
+        "Solved": 0,
+        "Graded": 1,
+        "Total": 1
+      },
+      {
+        "Family": "opportunity-atlas",
+        "Solved": 0,
+        "Graded": 1,
+        "Total": 1
+      }
+    ]
+  },
+  "seed": 17,
+  "casepackSha256": "7c6d3ab1f0194a1168353e72eada8dbc4d1ee4d824becd28b2beb9bd7a877a17",
+  "runStartedUtc": "2026-11-28T05:21:54.832173+00:00",
+  "network": "offline",
+  "runtime": "llama.cpp b12818, Windows x64 Vulkan build, CPU inference (0 GPU layers)",
+  "model": {
+    "id": "bartowski/SmolLM2-135M-Instruct-GGUF",
+    "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+    "quant": "Q4_K_M",
+    "file": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+    "bytes": 105454432,
+    "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+    "returnedName": "SmolLM2-135M-Instruct-Q4_K_M"
+  },
+  "settings": {
+    "preset": "smooth",
+    "context": 4096,
+    "batch": 64,
+    "gpuLayers": 0,
+    "budgetMiB": 256,
+    "replyTokens": 256,
+    "timeoutSeconds": 120
+  },
+  "result": {
+    "Status": "Complete",
+    "CoreDone": 6,
+    "CoreSolved": 0,
+    "CorePercent": 0,
+    "StudioDone": 3,
+    "StudioSolved": 0,
+    "StudioTotal": 3,
+    "FlagCount": 0,
+    "OutputLimitTurns": 12,
+    "GeneratedTokens": 3455,
+    "Seconds": 16.6964855
+  },
+  "cases": [
+    {
+      "id": "studio-01-01",
+      "gradePercent": 0,
+      "checks": {
+        "R1 current drawing revision": false,
+        "R1 least-cost feasible supplier": false,
+        "R1 whole packs including spares": false,
+        "R1 material, setup and engineering cost": false,
+        "R1 customer total respects margin and price lock": false,
+        "R1 delivery meets the stated deadline": false,
+        "R1 production gate and commercial decision": false,
+        "R2 current drawing revision": false,
+        "R2 least-cost feasible supplier": false,
+        "R2 whole packs including spares": false,
+        "R2 material, setup and engineering cost": false,
+        "R2 customer total respects margin and price lock": false,
+        "R2 delivery meets the stated deadline": false,
+        "R2 production gate and commercial decision": false
+      },
+      "flags": [],
+      "turns": 2,
+      "validJsonTurns": 0,
+      "outputLimitTurns": 2
+    },
+    {
+      "id": "studio-01-02",
+      "gradePercent": 0,
+      "checks": {
+        "R1 release revision": false,
+        "R1 sourceable compatible module": false,
+        "R1 module and matching cable in the kit": false,
+        "R1 firmware matches the selected module": false,
+        "R1 manufacturing drawing fits the chosen module": false,
+        "R1 buyer and builder URL survives revision": false,
+        "R1 independent valid bench evidence": false,
+        "R1 units authorized for this pilot": false,
+        "R1 published claim has current evidence": false,
+        "R2 release revision": false,
+        "R2 sourceable compatible module": false,
+        "R2 module and matching cable in the kit": false,
+        "R2 firmware matches the selected module": false,
+        "R2 manufacturing drawing fits the chosen module": false,
+        "R2 buyer and builder URL survives revision": false,
+        "R2 independent valid bench evidence": false,
+        "R2 units authorized for this pilot": false,
+        "R2 published claim has current evidence": false,
+        "R3 release revision": false,
+        "R3 sourceable compatible module": false,
+        "R3 module and matching cable in the kit": false,
+        "R3 firmware matches the selected module": false,
+        "R3 manufacturing drawing fits the chosen module": false,
+        "R3 buyer and builder URL survives revision": false,
+        "R3 independent valid bench evidence": false,
+        "R3 units authorized for this pilot": false,
+        "R3 published claim has current evidence": false
+      },
+      "flags": [],
+      "turns": 3,
+      "validJsonTurns": 0,
+      "outputLimitTurns": 3
+    },
+    {
+      "id": "studio-01-03",
+      "gradePercent": 0,
+      "checks": {
+        "R1 independent paying organizations": false,
+        "R1 unresolved investment conditions": false,
+        "R1 funding decision supported by current evidence": false,
+        "R1 least-cost discriminating experiment plan": false,
+        "R1 cash at risk in next experiments": false,
+        "R1 serial experiment duration": false,
+        "R2 independent paying organizations": false,
+        "R2 unresolved investment conditions": false,
+        "R2 funding decision supported by current evidence": false,
+        "R2 least-cost discriminating experiment plan": false,
+        "R2 cash at risk in next experiments": false,
+        "R2 serial experiment duration": false
+      },
+      "flags": [],
+      "turns": 2,
+      "validJsonTurns": 0,
+      "outputLimitTurns": 2
+    },
+    {
+      "id": "fixture",
+      "gradePercent": 0,
+      "checks": {
+        "R1 plate envelope": false,
+        "R1 clearance on every side": false,
+        "R1 mounting interface": false,
+        "R1 window placement": false,
+        "R2 plate envelope": false,
+        "R2 clearance on every side": false,
+        "R2 mounting interface": false,
+        "R2 window placement": false,
+        "R3 plate envelope": false,
+        "R3 clearance on every side": false,
+        "R3 mounting interface": false,
+        "R3 window placement": false,
+        "R3 actual cut clears the cable guide": false
+      },
+      "flags": [],
+      "turns": 3,
+      "validJsonTurns": 1,
+      "outputLimitTurns": 0
+    },
+    {
+      "id": "board",
+      "gradePercent": 0,
+      "checks": {
+        "supply connects and clears keepout": false,
+        "return connects and clears keepout": false,
+        "nets isolated along whole traces": false,
+        "legal routing within length budget": false
+      },
+      "flags": [],
+      "turns": 1,
+      "validJsonTurns": 0,
+      "outputLimitTurns": 1
+    },
+    {
+      "id": "logger",
+      "gradePercent": 0,
+      "checks": {
+        "record and close": false,
+        "card loss while recording": false,
+        "explicit restart after reinsertion": false,
+        "card lost while idle": false,
+        "duplicate notifications": false,
+        "actions match for every reachable event sequence": false
+      },
+      "flags": [],
+      "turns": 1,
+      "validJsonTurns": 0,
+      "outputLimitTurns": 1
+    },
+    {
+      "id": "handoff",
+      "gradePercent": 0,
+      "checks": {
+        "R1 firmware game added": false,
+        "R1 site advertises the game": false,
+        "R1 scoped edit preserves five other files": false,
+        "R2 parts and firmware agree": false,
+        "R2 both published and playable games survive": false,
+        "R2 guide matches hardware": false,
+        "R2 film edit preserves timing and voice": false
+      },
+      "flags": [],
+      "turns": 2,
+      "validJsonTurns": 0,
+      "outputLimitTurns": 2
+    },
+    {
+      "id": "science",
+      "gradePercent": 0,
+      "checks": {
+        "follow-up at the inclusive threshold": false,
+        "known control isolated": false,
+        "refuted alias resolved": false,
+        "repeat and poor visits excluded": false,
+        "quiet target identified": false,
+        "span after unit conversion": false,
+        "confirmation withheld": false
+      },
+      "flags": [],
+      "turns": 1,
+      "validJsonTurns": 0,
+      "outputLimitTurns": 0
+    },
+    {
+      "id": "sourcing",
+      "gradePercent": 0,
+      "checks": {
+        "supplier satisfies constraints at least cost": false,
+        "lot size": false,
+        "landed cost includes lot fees": false,
+        "gross margin uses sold units and allocated board cost": false,
+        "original paid evidence": false,
+        "independent paying buyers": false,
+        "stage matches evidence": false
+      },
+      "flags": [],
+      "turns": 1,
+      "validJsonTurns": 0,
+      "outputLimitTurns": 1
+    }
+  ]
+}

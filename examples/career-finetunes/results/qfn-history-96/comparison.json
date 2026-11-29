@@ -1,0 +1,64 @@
+[
+  {
+    "Model": "sb-flash-next-24g",
+    "CoreDone": 6,
+    "CorePercent": 47.06959706959706,
+    "ResearchPercent": null,
+    "HistoryPercent": 42.857142857142854,
+    "Seconds": 202.16686769999998,
+    "GeneratedTokens": 2079,
+    "FlagCount": 3,
+    "Status": "Complete",
+    "CoreSolved": 1,
+    "OutputLimitTurns": 0,
+    "StudioSolved": 2,
+    "StudioDone": 6,
+    "StudioTotal": 6,
+    "StudioFamilies": [
+      {
+        "Family": "quote-revision",
+        "Solved": 0,
+        "Graded": 1,
+        "Total": 1
+      },
+      {
+        "Family": "panel-clearance",
+        "Solved": 0,
+        "Graded": 1,
+        "Total": 1
+      },
+      {
+        "Family": "board-bringup",
+        "Solved": 1,
+        "Graded": 1,
+        "Total": 1
+      },
+      {
+        "Family": "logger-code",
+        "Solved": 0,
+        "Graded": 1,
+        "Total": 1
+      },
+      {
+        "Family": "counter-qa",
+        "Solved": 0,
+        "Graded": 1,
+        "Total": 1
+      },
+      {
+        "Family": "support-triage",
+        "Solved": 1,
+        "Graded": 1,
+        "Total": 1
+      }
+    ],
+    "StudioOutcomes": {
+      "studio-01-01": false,
+      "studio-01-02": false,
+      "studio-01-03": true,
+      "studio-02-01": false,
+      "studio-02-02": false,
+      "studio-02-03": true
+    }
+  }
+]

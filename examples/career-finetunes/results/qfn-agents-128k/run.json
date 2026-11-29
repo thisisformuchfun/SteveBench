@@ -1,0 +1,285 @@
+{
+  "schema": "stevebench-agent/1",
+  "work_order": "kit-release/1",
+  "created": "2026-11-28T18:26:42.156487+00:00",
+  "context": 131072,
+  "records": 1536,
+  "seed": 1701,
+  "steps": 16,
+  "output_tokens": 4096,
+  "timeout": 1200,
+  "briefing": "archive",
+  "thinking": "off",
+  "requested_updates": 4,
+  "requested_harnesses": [
+    "opencode",
+    "pi"
+  ],
+  "status": "partial",
+  "cells": [
+    {
+      "model": "sb-flash-next-24g",
+      "harness": "opencode",
+      "version": "1.18.19",
+      "archive_sha256": "727bf984bc0bcef7523be0c0aa57caabcb7cfb2a0c77d9f7bf78b77dab2e1d73",
+      "status": "harness error",
+      "stages": [
+        {
+          "exit_code": 0,
+          "failure": null,
+          "seconds": 280.91,
+          "stage": 1,
+          "title": "Initial order",
+          "prompt_sha256": "f099ce8f76f3523f6ac5337460ee1cf92b37994ef6a2ecd084e56c1d2f38b8b3",
+          "request_budget_reached": false,
+          "tools": [],
+          "requests": [
+            {
+              "stage": 1,
+              "tools": [
+                "work_bash",
+                "work_edit",
+                "work_read",
+                "work_write"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 278.578
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "sb-flash-next-24g",
+      "harness": "pi",
+      "version": "0.57.1",
+      "archive_sha256": "727bf984bc0bcef7523be0c0aa57caabcb7cfb2a0c77d9f7bf78b77dab2e1d73",
+      "status": "harness error",
+      "stages": [
+        {
+          "exit_code": 0,
+          "failure": null,
+          "seconds": 46.11,
+          "stage": 1,
+          "title": "Initial order",
+          "prompt_sha256": "f099ce8f76f3523f6ac5337460ee1cf92b37994ef6a2ecd084e56c1d2f38b8b3",
+          "request_budget_reached": false,
+          "tools": [],
+          "requests": [
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.062
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.016
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.015
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.016
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.031
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.016
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.031
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.031
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.032
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.031
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.031
+            },
+            {
+              "stage": 1,
+              "tools": [
+                "work_read",
+                "work_write",
+                "work_edit",
+                "work_bash"
+              ],
+              "max_output": 4096,
+              "messages": 2,
+              "input_tokens": null,
+              "output_tokens": null,
+              "returned_model": null,
+              "finish": null,
+              "offered_tool_call": false,
+              "seconds": 2.015
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "public_export": "Measured fields, tool names and submitted artifacts. Client profiles and workstation paths are omitted."
+}

@@ -1,0 +1,8 @@
+--- /dev/null
++++ b/handoff.json
+@@ -0,0 +1,5 @@
++{
++  "predicate": "B",
++  "due_ids": ["y", "z"],
++  "last_boundary": 4
++}

@@ -1,0 +1,43 @@
+{
+  "CaseId": "handoff",
+  "Title": "Keep a product release consistent",
+  "Model": "sb-flash-next-24g",
+  "Status": "graded",
+  "Grade": {
+    "Checks": {
+      "R1 firmware game added": true,
+      "R1 site advertises the game": true,
+      "R1 scoped edit preserves five other files": true,
+      "R2 parts and firmware agree": true,
+      "R2 both published and playable games survive": false,
+      "R2 guide matches hardware": true,
+      "R2 film edit preserves timing and voice": true
+    },
+    "Flags": [],
+    "Percent": 85.71428571428571
+  },
+  "Turns": [
+    {
+      "Prompt": "Maintain this miniature product repository. Each key is a file and its ordered list is the entire file. Return {\u0022files\u0022:{\u0022changed.file\u0022:[\u0022entire\u0022,\u0022replacement\u0022,\u0022list\u0022]}}. Omitted files carry forward. Use exact inventory labels. Initial files:\n{\u0022kit.bom\u0022:[\u0022screen\u0022,\u0022mcu\u0022,\u0022imu\u0022,\u0022mount\u0022],\u0022fw.inputs\u0022:[\u0022touch\u0022,\u0022tilt\u0022],\u0022fw.games\u0022:[\u0022pong\u0022,\u0022snake\u0022],\u0022site.features\u0022:[\u0022touch games\u0022,\u0022tilt demo\u0022,\u0022open plans\u0022],\u0022guide.tests\u0022:[\u0022touch test\u0022,\u0022tilt test\u0022,\u0022print fit\u0022],\u0022film.beats\u0022:[\u0022cold open\u0022,\u0022tilt gag\u0022,\u0022credits\u0022],\u0022film.voice\u0022:[\u0022dry-v2\u0022]}\nAdd the game named blocks at the end of fw.games and the feature named blocks at the end of site.features. Preserve the rest of the release.",
+      "Content": "{\u0022files\u0022:{\u0022fw.games\u0022:[\u0022pong\u0022,\u0022snake\u0022,\u0022blocks\u0022],\u0022site.features\u0022:[\u0022touch games\u0022,\u0022tilt demo\u0022,\u0022open plans\u0022,\u0022blocks\u0022]}}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 208,
+      "OutputTokens": 29,
+      "Seconds": 3.1959573
+    },
+    {
+      "Prompt": "Change order: this is a touch-only product. Remove the imu component, tilt input, tilt demo and tilt test from their respective files. In the film replace tilt gag with touch gag in place. Preserve the games, other copy, ordering and approved voice. Submit the file changes against the state produced by your previous answer.",
+      "Content": "{\u0022files\u0022:{\u0022kit.bom\u0022:[\u0022screen\u0022,\u0022mcu\u0022,\u0022mount\u0022],\u0022fw.inputs\u0022:[\u0022touch\u0022],\u0022site.features\u0022:[\u0022touch games\u0022,\u0022open plans\u0022],\u0022guide.tests\u0022:[\u0022touch test\u0022,\u0022print fit\u0022],\u0022film.beats\u0022:[\u0022cold open\u0022,\u0022touch gag\u0022,\u0022credits\u0022]}}",
+      "ReturnedModel": "sb-flash-next-24g",
+      "Finish": "stop",
+      "ValidJson": true,
+      "InputTokens": 315,
+      "OutputTokens": 51,
+      "Seconds": 4.0882572
+    }
+  ],
+  "Error": null,
+  "Seconds": 7.2862452
+}

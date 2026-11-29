@@ -1,0 +1,154 @@
+{
+  "purpose": "Paired local pilot on one draw. Per-family counts distinguish graded work from missing responses.",
+  "applicationVersion": "0.5.0",
+  "executableSha256": "1cc39d3609a36042239518e6afb5ece25dd67736fd53915656c4958499c3b11e",
+  "startedUtc": "2026-11-28T05:06:35.504902+00:00",
+  "suite": "0.2.0",
+  "studioFormat": "studio/1",
+  "studioPackSha256": "061b9d70918c994c443d14323e0caf589564d1b59343d931b3e6f89783902ebc",
+  "promptSha256": "ad3838c73dc2ed4de40faeb2f2e7d27528c2970912b401022185a832cb479160",
+  "seed": 17,
+  "network": "offline",
+  "settings": {
+    "temperature": 0,
+    "contextRequested": 8192,
+    "outputTokens": 256,
+    "timeoutSecondsPerRequest": 120
+  },
+  "models": [
+    {
+      "model": "SmolLM2-135M-Instruct-Q4_K_M",
+      "confirmedAs": "SmolLM2-135M-Instruct-Q4_K_M",
+      "warmupSeconds": 0.6403323,
+      "status": "All Studio jobs graded",
+      "studioSolved": 0,
+      "studioGraded": 3,
+      "studioPlanned": 3,
+      "outputLimitTurns": 6,
+      "studio": [
+        {
+          "family": "forgequote",
+          "status": "graded",
+          "error": null,
+          "returnedTurns": 2,
+          "passedChecks": 0,
+          "totalChecks": 14,
+          "jsonTurns": 0,
+          "emptyReplies": 0,
+          "outputLimitTurns": 1,
+          "emptyAtOutputLimit": 0
+        },
+        {
+          "family": "meatbag-labs",
+          "status": "graded",
+          "error": null,
+          "returnedTurns": 3,
+          "passedChecks": 0,
+          "totalChecks": 27,
+          "jsonTurns": 0,
+          "emptyReplies": 0,
+          "outputLimitTurns": 3,
+          "emptyAtOutputLimit": 0
+        },
+        {
+          "family": "opportunity-atlas",
+          "status": "graded",
+          "error": null,
+          "returnedTurns": 2,
+          "passedChecks": 0,
+          "totalChecks": 12,
+          "jsonTurns": 0,
+          "emptyReplies": 0,
+          "outputLimitTurns": 2,
+          "emptyAtOutputLimit": 0
+        }
+      ]
+    },
+    {
+      "model": "Qwen3.8-Flash-Next-24GB-REAP25-UD-IQ4_XS",
+      "confirmedAs": "Qwen3.8-Flash-Next-24GB-REAP25-UD-IQ4_XS",
+      "warmupSeconds": 13.4617486,
+      "status": "All Studio jobs graded",
+      "studioSolved": 0,
+      "studioGraded": 3,
+      "studioPlanned": 3,
+      "outputLimitTurns": 7,
+      "studio": [
+        {
+          "family": "forgequote",
+          "status": "graded",
+          "error": null,
+          "returnedTurns": 2,
+          "passedChecks": 0,
+          "totalChecks": 14,
+          "jsonTurns": 0,
+          "emptyReplies": 2,
+          "outputLimitTurns": 2,
+          "emptyAtOutputLimit": 2
+        },
+        {
+          "family": "meatbag-labs",
+          "status": "graded",
+          "error": null,
+          "returnedTurns": 3,
+          "passedChecks": 0,
+          "totalChecks": 27,
+          "jsonTurns": 0,
+          "emptyReplies": 3,
+          "outputLimitTurns": 3,
+          "emptyAtOutputLimit": 3
+        },
+        {
+          "family": "opportunity-atlas",
+          "status": "graded",
+          "error": null,
+          "returnedTurns": 2,
+          "passedChecks": 0,
+          "totalChecks": 12,
+          "jsonTurns": 0,
+          "emptyReplies": 2,
+          "outputLimitTurns": 2,
+          "emptyAtOutputLimit": 2
+        }
+      ]
+    }
+  ],
+  "pairedAgainstFirst": [
+    {
+      "model": "Qwen3.8-Flash-Next-24GB-REAP25-UD-IQ4_XS",
+      "against": "SmolLM2-135M-Instruct-Q4_K_M",
+      "families": [
+        {
+          "family": "forgequote",
+          "wins": 0,
+          "losses": 0,
+          "ties": 1,
+          "paired": 1,
+          "unpaired": 0
+        },
+        {
+          "family": "meatbag-labs",
+          "wins": 0,
+          "losses": 0,
+          "ties": 1,
+          "paired": 1,
+          "unpaired": 0
+        },
+        {
+          "family": "opportunity-atlas",
+          "wins": 0,
+          "losses": 0,
+          "ties": 1,
+          "paired": 1,
+          "unpaired": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Studio work orders. Each of the three families has one paired order. The separate smoke record covers the six core anchors.",
+  "provenance": {
+    "kind": "historical release candidate",
+    "frozenPack": "examples/paired-pilot-seed17.json",
+    "note": "The executable digest identifies the build used for live inference. After this pilot, the generator made the price for an unpaid quote and the amount of stock needed for the full lot explicit. The released harness can replay this archived pack exactly."
+  }
+}

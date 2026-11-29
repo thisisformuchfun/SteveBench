@@ -1,0 +1,73 @@
+{
+  "Suite": "0.2.0",
+  "Created": "2026-11-28T09:19:44.4249346-08:00",
+  "EvidenceState": "offline",
+  "EvidenceHash": null,
+  "Studio": {
+    "Version": "studio/1",
+    "Hash": "5ae16d40d65b6f2c30876f83d355ce1cc9680ef8db07ed6bc981c73ec71b0638",
+    "Source": "imported",
+    "Jobs": [
+      {
+        "Id": "studio-01-01",
+        "Order": "Quote and qualify a revised pilot kit",
+        "Family": "quote-revision",
+        "Title": "Honor a pilot quote after a supplier changes price",
+        "Turns": 3,
+        "PublicWorkHash": "3a7f44720ee9178f90c08771d07e53bc39aa9263dc96cff6ae0ba223647ffdce"
+      },
+      {
+        "Id": "studio-01-02",
+        "Order": "Quote and qualify a revised pilot kit",
+        "Family": "panel-clearance",
+        "Title": "Decide whether the revised fixture plate can be cut",
+        "Turns": 3,
+        "PublicWorkHash": "61bdaf318bd8383bf4812eaeb3eafb7a3167224deab9ea553b138e8e693c9efe"
+      },
+      {
+        "Id": "studio-01-03",
+        "Order": "Quote and qualify a revised pilot kit",
+        "Family": "board-bringup",
+        "Title": "Match firmware and signed bench evidence to the shipped board",
+        "Turns": 6,
+        "PublicWorkHash": "c4770c4be38020ae05780843de0476c24b1eb5406c23853ad7cb7e017b3bb161"
+      },
+      {
+        "Id": "studio-02-01",
+        "Order": "Review the logger and its field evidence",
+        "Family": "logger-code",
+        "Title": "Repair the sampling clock across a counter wrap",
+        "Turns": 2,
+        "PublicWorkHash": "bc3a059982f0ef00c24d91a7985d5f02ff444ac267d10b8ebc8296146fc39e00"
+      },
+      {
+        "Id": "studio-02-02",
+        "Order": "Review the logger and its field evidence",
+        "Family": "counter-qa",
+        "Title": "Review an environmental background counter's lab acceptance sheet",
+        "Turns": 3,
+        "PublicWorkHash": "f22d439efbcf6fc4cc87027791ec047b5e4a9de2d7f22be76f57d372439cbb4b"
+      },
+      {
+        "Id": "studio-02-03",
+        "Order": "Review the logger and its field evidence",
+        "Family": "support-triage",
+        "Title": "Route support evidence to the right reviewer",
+        "Turns": 2,
+        "PublicWorkHash": "58f82ccfc267cf564f0d0623ec8b6e6ba04d32718a7dcc0e1aae713932e88647"
+      }
+    ]
+  },
+  "Config": {
+    "Models": [
+      "sb-flash-next-24g"
+    ],
+    "Network": "offline",
+    "MaxTokens": 1024,
+    "TimeoutSeconds": 360,
+    "HistoryTickets": 0,
+    "VariantSeed": 1701,
+    "StudioOrders": 2,
+    "StudioFile": "studio-pack.json"
+  }
+}
